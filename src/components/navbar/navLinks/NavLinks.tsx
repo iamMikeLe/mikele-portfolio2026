@@ -41,6 +41,11 @@ export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
                 <Link href={navLink.href}>{navLink.name}</Link>
               </li>
             ))}
+            <li>
+              <Link href="https://eatwith.mike-le.info/" target="_blank">
+                Eat With Mike Le
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
