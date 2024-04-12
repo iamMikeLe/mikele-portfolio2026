@@ -10,35 +10,36 @@ export default function HomepageContent() {
       </p>
 
       <p className="subtitle is-5">
-        You&apos;ve likely found your way here via my resume or LinkedIn
-        profile, and if so, welcome to my little corner of the internet!
-        Unfortunatelly for you, I already found a new job and I am not looking
-        for new possition Right now. But hey, let's keep in touch as we never
-        know what the future holds.
+        You've likely found your way here via my resume or LinkedIn profile. If
+        so, welcome to my little corner of the internet! Unfortunately for you,
+        I've already secured a new job and am not currently seeking new
+        positions. But hey, let's keep in touch - we never know what the future
+        holds.
       </p>
 
       <p className="subtitle is-5">
-        Until then, you can check my{" "}
+        In the meantime, you can check out my{" "}
         <Link href="https://eatwith.mike-le.info/" target="_blank">
           <span className="title-highlight has-background-dark">
             hobby project
           </span>
         </Link>{" "}
-        that I am building in a very slow pace. It's build using PWA so you can
-        install it on your phone device. It's a simple tool to keep track of
-        what you can cook so that when you go home from work and have no idea
-        what to cook, you can check your list of meals that you added to your
-        list as food you know how to cook. You can also check what others know
-        how to cook and add them to your list of favorites.{" "}
+        which I am developing at a leisurely pace. It's built using PWA
+        technology, so you can install it on your mobile device. It's a simple
+        tool to keep track of meals you can prepare. So, when you come home from
+        work and have no idea what to cook, you can check your list of meals
+        that you've added as dishes you know how to prepare. You can also see
+        what others know how to cook and add them to your list of favorites.{" "}
         <span className="title-highlight has-background-dark">
-          Keep in mind that it is work in progress!
+          Please keep in mind that it is a work in progress!
         </span>{" "}
       </p>
 
       <p className="subtitle is-5">
-        I plan to expand the app with the options to contact the owner to
-        request recipe, macro tracking, cook week planner, shopping list base on
-        selected meals. Favorite places you eat at and more.
+        I plan to expand the app with features such as the ability to contact
+        the owner to request a recipe, macro tracking, a weekly meal planner, a
+        shopping list based on selected meals, and a list of your favorite
+        places to eat, among other things.
       </p>
       {/*
         <p className="subtitle is-5">
