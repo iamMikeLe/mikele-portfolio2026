@@ -211,6 +211,46 @@ th {
   display: none;
 }
 
+.resume-page {
+  padding-bottom: 7rem;
+}
+
+.resume-actions {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  justify-content: flex-end;
+  margin-bottom: 0 !important;
+}
+
+.resume-actions .button {
+  margin-bottom: 0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.resume-reference {
+  margin-left: 0.75rem;
+  color: #363636;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #ec7500;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.resume-reference:hover {
+  color: #ec7500;
+}
+
+@media (max-width: 500px) {
+  .resume-actions {
+    right: 1rem;
+    bottom: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+}
+
 @page {
   size: A4;
   margin: 11mm 16mm;
@@ -222,7 +262,8 @@ th {
   }
 
   .hero-head,
-  .resume-page .buttons {
+  .resume-page .resume-actions,
+  .resume-page .resume-reference {
     display: none;
   }
 

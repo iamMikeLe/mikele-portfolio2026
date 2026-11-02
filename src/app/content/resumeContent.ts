@@ -11,6 +11,7 @@ export type Job = {
   summary: string;
   points: string[];
   projects?: Project[];
+  referenceLetter?: string;
   stack: string[];
 };
 
@@ -170,6 +171,8 @@ export const workHistory: Job[] = [
   },
   {
     company: "Zolar GmbH, Berlin",
+    referenceLetter:
+      "https://eatwithmikele-bucket.s3.eu-central-1.amazonaws.com/Mike+Le+Reference+Letter.pdf",
     role: "Medior Frontend Developer",
     period: "Jun 2018 – Jan 2020",
     summary:

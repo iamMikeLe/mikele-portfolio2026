@@ -5,6 +5,7 @@ import {
   workHistory,
   type Job,
 } from "../content/resumeContent";
+import PrintButton from "./PrintButton";
 
 export const metadata: Metadata = {
   title: "Mike Le - Resume",
@@ -46,7 +47,19 @@ function JobEntry({ job }: { job: Job }) {
       </div>
       <div className="column">
         <EntryTitle>{job.role}</EntryTitle>
-        <p className="has-text-grey mb-3">{job.company}</p>
+        <p className="has-text-grey mb-3">
+          {job.company}
+          {job.referenceLetter && (
+            <a
+              className="resume-reference"
+              href={job.referenceLetter}
+              download="Mike Le Reference Letter.pdf"
+              target="_blank"
+            >
+              Read my reference letter ↗
+            </a>
+          )}
+        </p>
         <p className="mb-2">{job.summary}</p>
         {job.points.length > 0 && <PointList points={job.points} />}
         {job.projects?.map((project) => (
@@ -77,24 +90,6 @@ export default function HireMe() {
             iam@mike-le.info | +420 776 690 507 | mike-le.info |
             linkedin.com/in/iammikele
           </p>
-          <div className="buttons">
-            <a
-              className="button is-link"
-              href="https://eatwithmikele-bucket.s3.eu-central-1.amazonaws.com/Mike_Le_Resume_2024.pdf"
-              download="Mike Le Resume.pdf"
-              target="_blank"
-            >
-              Download CV
-            </a>
-            <a
-              className="button is-link is-outlined"
-              href="https://eatwithmikele-bucket.s3.eu-central-1.amazonaws.com/Mike+Le+Reference+Letter.pdf"
-              download="Mike Le Reference Letter.pdf"
-              target="_blank"
-            >
-              Reference letter
-            </a>
-          </div>
         </header>
 
         <SectionTitle>Experience</SectionTitle>
@@ -125,6 +120,9 @@ export default function HireMe() {
             <p>{education.summary}</p>
           </div>
         </div>
+      </div>
+      <div className="buttons resume-actions">
+        <PrintButton />
       </div>
     </section>
   );
