@@ -206,3 +206,118 @@ th {
 .button.is-link:hover {
   background-color: #3385c9;
 }
+
+.resume-contact {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 11mm 16mm;
+}
+
+@media print {
+  html:has(.resume-page) {
+    font-size: 9pt;
+  }
+
+  .hero-head,
+  .resume-page .buttons {
+    display: none;
+  }
+
+  html,
+  body {
+    max-width: none;
+    overflow: visible;
+    background: #fff;
+    color: #222;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+
+  .resume-page {
+    padding: 0;
+    color: #222;
+    line-height: 1.3;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .resume-page .container {
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .resume-page header {
+    margin-bottom: 0 !important;
+  }
+
+  .resume-page header .subtitle {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .resume-contact {
+    display: block;
+    color: #555;
+  }
+
+  .resume-page .has-text-grey {
+    color: #555 !important;
+  }
+
+  .resume-page .is-size-7 {
+    font-size: 0.85rem !important;
+  }
+
+  .resume-page .resume-section-title {
+    margin-top: 1.25rem;
+    margin-bottom: 0.6rem;
+    border-bottom-color: #bbb;
+    break-after: avoid;
+  }
+
+  .resume-page .columns {
+    margin: 0 0 1rem;
+    break-inside: avoid;
+  }
+
+  .resume-page .resume-skill {
+    margin-bottom: 0.25rem;
+  }
+
+  .resume-page .column {
+    padding: 0;
+  }
+
+  .resume-page .column.is-3 {
+    width: 19%;
+    padding-right: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .resume-page .mb-3 {
+    margin-bottom: 0.4rem !important;
+  }
+
+  .resume-page .mb-4 {
+    margin-bottom: 0.6rem !important;
+  }
+
+  .resume-page .mb-4,
+  .resume-page li {
+    break-inside: avoid;
+  }
+
+  .resume-page .column > p {
+    break-after: avoid;
+  }
+
+  .resume-page .column > p:last-child {
+    break-after: auto;
+  }
+}

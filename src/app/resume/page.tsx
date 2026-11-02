@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import {
   education,
   skills,
   workHistory,
   type Job,
 } from "../content/resumeContent";
+
+export const metadata: Metadata = {
+  title: "Mike Le - Resume",
+};
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
@@ -59,7 +64,7 @@ function JobEntry({ job }: { job: Job }) {
 
 export default function HireMe() {
   return (
-    <section className="section">
+    <section className="section resume-page">
       <div className="container is-max-desktop">
         <header className="mb-6">
           <h2 className="title is-3 has-text-weight-normal">
@@ -68,6 +73,10 @@ export default function HireMe() {
             </span>
           </h2>
           <p className="subtitle is-5 mb-4">Frontend / Fullstack Developer</p>
+          <p className="resume-contact">
+            iam@mike-le.info | +420 776 690 507 | mike-le.info |
+            linkedin.com/in/iammikele
+          </p>
           <div className="buttons">
             <a
               className="button is-link"
@@ -95,7 +104,7 @@ export default function HireMe() {
 
         <SectionTitle>Skills</SectionTitle>
         {skills.map(({ group, items }) => (
-          <div key={group} className="columns resume-entry">
+          <div key={group} className="columns resume-entry resume-skill">
             <div className="column is-3">
               <p className="has-text-grey">{group}</p>
             </div>
