@@ -20,6 +20,18 @@ const navLinks = [
     href: "/blog",
   }, */
 ];
+
+const externalLinks = [
+  {
+    name: "Eat With Mike",
+    href: "https://eatwith.mike-le.info/",
+  },
+  {
+    name: "Football With Mike",
+    href: "https://fotbal.mike-le.info/",
+  },
+];
+
 export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
   const pathname = usePathname();
 
@@ -41,11 +53,13 @@ export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
                 <Link href={navLink.href}>{navLink.name}</Link>
               </li>
             ))}
-            <li>
-              <Link href="https://eatwith.mike-le.info/" target="_blank">
-                Eat With Mike Le
-              </Link>
-            </li>
+            {externalLinks.map((externalLink) => (
+              <li key={externalLink.name}>
+                <Link href={externalLink.href} target="_blank">
+                  {externalLink.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -11,36 +11,31 @@ export default function HomepageContent() {
 
       <p className="subtitle is-5">
         You've likely found your way here via my resume or LinkedIn profile. If
-        so, welcome to my little corner of the internet! Unfortunately for you,
-        I've already secured a new job and am not currently seeking new
-        positions. But hey, let's keep in touch - we never know what the future
-        holds.
-      </p>
-
-      <p className="subtitle is-5">
-        In the meantime, you can check out my{" "}
-        <Link href="https://eatwith.mike-le.info/" target="_blank">
-          <span className="title-highlight has-background-dark">
-            hobby project
-          </span>
-        </Link>{" "}
-        which I am developing at a leisurely pace. It's built using PWA
-        technology, so you can install it on your mobile device. It's a simple
-        tool to keep track of meals you can prepare. So, when you come home from
-        work and have no idea what to cook, you can check your list of meals
-        that you've added as dishes you know how to prepare. You can also see
-        what others know how to cook and add them to your list of favorites.{" "}
+        so, welcome to my little corner of the internet! And good timing,
+        because{" "}
         <span className="title-highlight has-background-dark">
-          Please keep in mind that it is a work in progress!
-        </span>{" "}
+          I'm looking for a new job!
+        </span>
       </p>
 
       <p className="subtitle is-5">
-        I plan to expand the app with features such as the ability to contact
-        the owner to request a recipe, macro tracking, a weekly meal planner, a
-        shopping list based on selected meals, and a list of your favorite
-        places to eat, among other things.
+        The last two years have been a bit crazy, haven't they? AI went from
+        writing me funny poems to writing my pull requests, and every Monday
+        there's a new tool that makes last Friday's tool obsolete. I now spend a
+        good part of my day reviewing code from something that's extremely
+        confident and occasionally invents a library. I'm doing my best to stay
+        updated and sane. The updated part is not so bad. The sane part...
+        mostly I guess.
       </p>
+
+      <p className="subtitle is-5">
+        If you still need a human in the loop, my{" "}
+        <Link href="/resume">
+          <span className="title-highlight has-background-dark">resume</span>
+        </Link>{" "}
+        is right here and I'd love to hear from you.
+      </p>
+
       {/*
         <p className="subtitle is-5">
         Right now, I&apos;m planning my &lsquo;great escape&lsquo; from the
