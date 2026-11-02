@@ -13,6 +13,26 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
+function EntryTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="has-text-weight-medium mb-1">
+      <span className="title-highlight has-background-dark fancy-title">
+        {children}
+      </span>
+    </p>
+  );
+}
+
+function PointList({ points }: { points: string[] }) {
+  return (
+    <ul className="resume-list mb-3">
+      {points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
+  );
+}
+
 function JobEntry({ job }: { job: Job }) {
   return (
     <div className="columns resume-entry">
@@ -20,14 +40,17 @@ function JobEntry({ job }: { job: Job }) {
         <p className="has-text-grey">{job.period}</p>
       </div>
       <div className="column">
-        <p className="has-text-weight-semibold">{job.role}</p>
+        <EntryTitle>{job.role}</EntryTitle>
         <p className="has-text-grey mb-3">{job.company}</p>
         <p className="mb-2">{job.summary}</p>
-        <ul className="resume-list mb-3">
-          {job.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
+        {job.points.length > 0 && <PointList points={job.points} />}
+        {job.projects?.map((project) => (
+          <div key={project.name} className="mb-4">
+            <p className="has-text-weight-semibold">{project.name}</p>
+            <p className="mb-2">{project.summary}</p>
+            <PointList points={project.points} />
+          </div>
+        ))}
         <p className="is-size-7 has-text-grey">{job.stack.join(" · ")}</p>
       </div>
     </div>
@@ -88,7 +111,7 @@ export default function HireMe() {
             <p className="has-text-grey">{education.period}</p>
           </div>
           <div className="column">
-            <p className="has-text-weight-semibold">{education.degree}</p>
+            <EntryTitle>{education.degree}</EntryTitle>
             <p className="has-text-grey mb-3">{education.school}</p>
             <p>{education.summary}</p>
           </div>

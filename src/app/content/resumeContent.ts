@@ -1,13 +1,73 @@
+type Project = {
+  name: string;
+  summary: string;
+  points: string[];
+};
+
 export type Job = {
   company: string;
   role: string;
   period: string;
   summary: string;
   points: string[];
+  projects?: Project[];
   stack: string[];
 };
 
 export const workHistory: Job[] = [
+  {
+    company: "Finshape",
+    role: "Fullstack Developer",
+    period: "Jul 2024 – present",
+    summary:
+      "Worked on two products for DBOS, Finshape's core banking platform, across the frontend and backend with a focus on the frontend.",
+    points: [],
+    projects: [
+      {
+        name: "DBOS configuration tool",
+        summary:
+          "Electron desktop app for viewing, editing and validating DBOS configuration.",
+        points: [
+          "Migrated the app from Next.js to Electron and worked on its next major version",
+          "Built schema-driven screens that load data models at runtime, including entity details, editable data grids, project settings and workflow graphs",
+          "Led UI redesign work across the header, navigation, tabs and data tables, matching the Figma designs",
+          "Backend and full-stack features, including validation rules and Git branch management",
+          "Virtualized the validation sidebar to handle thousands of issues",
+          "Introduced AI-assisted development and code review workflows",
+        ],
+      },
+      {
+        name: "DBOS Flow Designer",
+        summary:
+          "Low-code platform built on Node-RED for designing event-driven integration flows across DBOS services and third-party systems.",
+        points: [
+          "Built integration nodes for Kafka, GraphQL and workflow services",
+          "Refactored the OpenAPI generator used to create DBOS API nodes",
+          "Refactored the shared form library behind node edit dialogs and fixed a freeze on large generated APIs with lazy rendering",
+          "Added configurable mTLS to server nodes",
+          "Led Node-RED platform upgrades, including the move to Node-RED 4, and introduced Turborepo for local development and CI",
+        ],
+      },
+    ],
+    stack: [
+      "TypeScript",
+      "React",
+      "Electron",
+      "Node.js",
+      "Express",
+      "MUI",
+      "Zustand",
+      "TanStack Query",
+      "Zod",
+      "Node-RED",
+      "GraphQL",
+      "Kafka",
+      "Docker",
+      "Turborepo",
+      "Vitest",
+      "Playwright",
+    ],
+  },
   {
     company: "Asia&Go - OC Lužiny - Prague",
     role: "Software Engineer",
