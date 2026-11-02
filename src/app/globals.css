@@ -244,6 +244,39 @@ th {
   }
 }
 
+@media screen and (max-width: 768px) {
+  .image-frame {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .resume-page .resume-entry {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .resume-entry .column {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .resume-entry .column.is-3 {
+    padding-bottom: 0;
+  }
+
+  .resume-entry .column:not(.is-3) {
+    padding-top: 0.25rem;
+  }
+
+  .resume-entry + .resume-entry:not(.resume-skill) {
+    margin-top: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(228 228 231);
+  }
+}
+
 @page {
   size: A4;
   margin: 11mm 16mm;
