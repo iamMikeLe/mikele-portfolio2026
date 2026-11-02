@@ -85,7 +85,7 @@ export default function HireMe() {
               Mike Le
             </span>
           </h2>
-          <p className="subtitle is-5 mb-4">Frontend / Fullstack Developer</p>
+          <p className="subtitle is-5 mb-4">Fullstack Developer</p>
           <p className="resume-contact">
             iam@mike-le.info | +420 776 690 507 | mike-le.info |
             linkedin.com/in/iammikele

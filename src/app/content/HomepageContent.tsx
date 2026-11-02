@@ -45,7 +45,6 @@ export default function HomepageContent() {
             +420 776 690 507
           </span>
         </a>
-        .
       </p>
 
       {/*

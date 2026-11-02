@@ -18,7 +18,7 @@ export type Job = {
 export const workHistory: Job[] = [
   {
     company: "Finshape",
-    role: "Fullstack Developer",
+    role: "Software Engineer",
     period: "Mar 2024 – Dec 2026",
     summary:
       "Worked on two products for DBOS, Finshape's core banking platform, across the frontend and backend with a focus on the frontend.",

@@ -1,5 +1,5 @@
 import HomepageContent from "@/app/content/HomepageContent";
-import profileImg from "@/assets/images/profile.jpg";
+import profileImg from "@/assets/images/profile.png";
 import Image from "next/image";
 
 export default function Home() {
@@ -13,8 +13,8 @@ export default function Home() {
                 className="image-frame"
                 src={profileImg}
                 alt="profile picture of Mike"
-                width={384}
-                height={576}
+                width={300}
+                height={575}
               />
             </div>
           </div>

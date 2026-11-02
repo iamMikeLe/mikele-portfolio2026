@@ -174,8 +174,8 @@ th {
 }
 
 .tabs li.is-active a {
-  border-bottom-color: #3e8ed0 !important;
-  color: #3e8ed0 !important;
+  border-bottom-color: #ec7500 !important;
+  color: #363636 !important;
 }
 
 .resume-section-title {
@@ -198,13 +198,6 @@ th {
 .fancy-title {
   text-decoration: underline;
   text-decoration-color: #ec7500;
-}
-
-.button.is-link {
-  background-color: #3e8ed0;
-}
-.button.is-link:hover {
-  background-color: #3385c9;
 }
 
 .resume-contact {
@@ -240,7 +233,7 @@ th {
 }
 
 .resume-reference:hover {
-  color: #ec7500;
+  color: #b35900;
 }
 
 @media (max-width: 500px) {
