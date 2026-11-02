@@ -1,314 +1,153 @@
-export const workHistory = [
+export type Job = {
+  company: string;
+  role: string;
+  period: string;
+  summary: string;
+  points: string[];
+  stack: string[];
+};
+
+export const workHistory: Job[] = [
   {
-    jobInfo: {
-      company: "MBJ LONDON, Berlin",
-      jobTitle: "Junior Front-end Developer",
-      timeline: "September 2015 — April 2018 - 2 yr 8 mos",
-    },
-    description:
-      "As a Junior Front-end Developer at MBJ LONDON, a dynamic web development agency, I actively contributed to a multitude of projects, showcasing versatility in my technical skills and adaptability to diverse client needs. My primary responsibilities included:",
-    listItems: [
-      {
-        title: "Responsive Web Development",
-        description: "",
-      },
-      {
-        title: "Design Collaboration",
-        description: "",
-      },
-      {
-        title: "Project Diversity:",
-        description:
-          "Worked on a variety of projects due to the agency's nature, gaining exposure to diverse industries and challenges, thereby enriching my skill set and problem-solving capabilities.",
-      },
-      {
-        title: "Issue Resolution for existing clients",
-        description: "",
-      },
-      {
-        title: "Learning and Growth:",
-        description:
-          "Engaged in a dynamic learning environment, collaborating with senior developers and contributing to multiple projects, fostering a comprehensive understanding of web development practices.",
-      },
+    company: "Asia&Go - OC Lužiny - Prague",
+    role: "Software Engineer",
+    period: "Jul 2022 – Aug 2026",
+    summary:
+      "Built a point-of-sale system from scratch for an Asian import grocery retailer located in Obchodní Centrum Lužiny, as an Electron desktop app with React, TypeScript and SQLite.",
+    points: [
+      "Payment terminal integration: connected an Ingenico card terminal over TCP using the IFSF POS-EPS protocol, including reversals, daily reconciliation and recovery of card charges when saving a sale fails",
+      "Checkout: barcode scanning, discounts, refunds, Czech cash rounding and real-time stock updates",
+      "Hardware integration: thermal receipt printer, cash drawer and a customer-facing display over a serial connection",
+      "Inventory management: restocking from supplier invoices, write-offs, low-stock thresholds and weighted average cost tracking, with stock and cost recalculated when invoices are backdated",
+      "Reports: VAT, profit and margin, top products and unsold stock, with charts and PDF export",
+      "Finance: expense tracking, cash and bank balances, and monthly import of accounting data for VAT",
+      "Food safety, security, roles, logging, backup, localization, EET features",
     ],
-    conclusion:
-      "This experience not only allowed me to refine my technical abilities but also provided a platform for continuous learning and growth as I navigated through varied projects and challenges",
-    skillTags: [
+    stack: [
+      "Electron",
       "React",
-      "Redux",
-      "REST API",
-      "JavaScript",
-      "ES6",
-      "HTML5",
-      "CSS",
-      "WordPress",
-      "JQuery",
-      "InVision",
-      "Photoshop",
-    ],
-  },
-  {
-    jobInfo: {
-      company: "ZOLAR GmbH, Berlin",
-      jobTitle: "Medior Front-end Developer",
-      timeline: "June 2018 — January 2020 | 1 yr 8 mos",
-    },
-    description:
-      "As a Front-end Developer at ZOLAR GmbH, a leading provider of solar panel solutions, I played a role in the collaborative development of a comprehensive application tailored to the unique needs of our solar panel business. This involved working closely with Back-end Developers and Product Managers to architect, develop, and maintain a sophisticated application that seamlessly integrated multiple web services through REST APIs. Key responsibilities and accomplishments include:",
-    listItems: [
-      {
-        title: "Collaborative Development",
-        description: "",
-      },
-      {
-        title: "Application Architecture",
-        description: "",
-      },
-      {
-        title: "REST API Integration",
-        description: "",
-      },
-      {
-        title: "Feature Implementation",
-        description: "",
-      },
-      {
-        title: "Continuous Improvement",
-        description: "",
-      },
-    ],
-    conclusion: "",
-    skillTags: [
-      "React",
-      "Redux",
-      "REST API",
-      "JavaScript",
-      "ES6",
-      "HTML5",
-      "CSS",
-      "Docker",
-      "Storybook",
-      "Jira",
-      "testing-library/react",
-      "Jest",
-      "styled-components",
-      "PHP",
-    ],
-  },
-  {
-    jobInfo: {
-      company: "Smunch, Berlin",
-      jobTitle: "Medior Front-end Developer",
-      timeline: "January 2020 — Aug 2021 | 1 year 8 months",
-    },
-    description:
-      "As a Frontend Developer at Smunch, a groundbreaking force in revolutionizing team lunches, I played a crucial role in enhancing and maintaining web applications that transformed the way businesses orchestrate their daily meals. Smunch's mission is to redefine the lunch experience for teams, offering a unique online canteen where employees can choose from an extensive daily menu of fresh meals and desserts. Key Contributions:",
-    listItems: [
-      {
-        title: "User-Facing Feature Development",
-        description: "",
-      },
-      {
-        title: "UI Component Development:",
-        description:
-          "Created and optimized UI components in isolation using Storybook, fostering component reusability and ensuring a streamlined user interface.",
-      },
-      {
-        title: "Legacy Code Refactoring",
-        description: "",
-      },
-      {
-        title: "Advanced Ordering System:",
-        description:
-          "Engineered an advanced ordering system that empowered businesses to plan and order meals up to a week in advance, offering unparalleled flexibility and convenience.",
-      },
-      {
-        title: "Variety and Innovation:",
-        description:
-          "Contributed to Smunch's commitment to variety by ensuring the daily-changing menu presented businesses with a diverse range of culinary options, akin to visiting a different restaurant every day.",
-      },
-      {
-        title: "Integration of Meal Allowances:",
-        description:
-          "Implemented functionalities that allowed businesses to subsidize their team's meals through meal allowances, optimizing cost savings for employers and providing an attractive alternative to traditional canteens.",
-      },
-    ],
-    conclusion:
-      "Working at Smunch, I actively contributed to reshaping the landscape of team lunches, offering businesses an innovative, cost-effective, and flexible solution that aligns with Smunch's mission of revolutionizing the lunch scene for teams.",
-    skillTags: [
-      "React",
-      "Redux",
-      "Redux-toolkit",
-      "REST API",
-      "JavaScript",
-      "ES6",
-      "HTML5",
-      "CSS",
-      "Storybook",
-      "styled-components",
-      "AWS Lambda",
-      "Serverless",
+      "TypeScript",
       "Node.js",
-      "Jira",
-      "testing-library/react",
-      "Jest",
+      "SQLite",
+      "Mantine UI",
     ],
   },
   {
-    jobInfo: {
-      company: "Kollex, Berlin",
-      jobTitle: "Senior Front-end Developer",
-      timeline: "August 2021 - March 2022 | 8 months",
-    },
-    description:
-      "At Kollex, a pioneering B2B wholesale business connecting suppliers and restaurateurs digitally, I played a pivotal role in enhancing the functionality and user experience of the web application. Working collaboratively within a cross-functional team of frontend and backend developers, my responsibilities included:",
-    listItems: [
-      {
-        title: "Feature Development",
-        description: "",
-      },
-
-      {
-        title: "Cross-functional Collaboration",
-        description: "",
-      },
-
-      {
-        title: "Planning and Design",
-        description: "",
-      },
-      {
-        title: "Feasibility Evaluation",
-        description: "",
-      },
+    company: "Kollex, Berlin",
+    role: "Senior Frontend Developer",
+    period: "Aug 2021 – Mar 2022",
+    summary: "B2B platform connecting wholesale suppliers with restaurants.",
+    points: [
+      "Restaurant ordering: ordering from multiple suppliers in one place",
+      "Supplier portal: articles, opening hours, delivery and pickup days, customer-specific prices, minimum order values, promotions, customer invitations, order reminders and reporting",
+      "Branded online shops for suppliers",
+      "Search and filtering across a large product catalogue",
+      "Moved parts of the frontend to TypeScript",
+      "Built features for the web app in a team of frontend and backend developers",
+      "Helped plan new features and check whether they were feasible before we started",
     ],
-    conclusion:
-      "By actively participating in feature development, collaborative planning, and feasibility evaluations, I played a crucial role in advancing Kollex's mission of facilitating efficient digital connections between suppliers and restaurateurs within the B2B landscape.",
-    skillTags: [
+    stack: [
       "React",
-      "Node.js",
-      "Express.js",
-      "GraphQL",
-      "Typescript",
-      "Redux",
-      "JavaScript",
-      "ES6",
-      "Tailwind",
-      "Jira",
-      "testing-library/react",
-      "Jest",
-    ],
-  },
-  {
-    jobInfo: {
-      company: "Kieu s.r.o., Prague",
-      jobTitle: "Fullstack Developer",
-      timeline: "Jul 2022 - Jan 2024 | 1 year 7 months",
-    },
-    description:
-      "At Kieu s.r.o, a prominent grocery retail supermarket, I contributed to the creation of a comprehensive Point of Sale (POS) system. Tasked with building this system from the ground up, we developed a Progressive Web App (PWA) tailored for both computers and mobile phones to elevate the customer experience and improve operation efficiency, stock management and financial tracking. My responsibilities included:",
-    listItems: [
-      {
-        title: "Checkout Feature",
-        description:
-          "Implementing checkout features during customer transactions with real-time stock management",
-      },
-
-      {
-        title: "features for monitoring expiration dates and timely restocking",
-        description:
-          "The system proved invaluable in reducing the accumulation of expired goods by one-third",
-      },
-
-      {
-        title: "Mobile features",
-        description:
-          "Implementing mobile phone barcode scanner and management feature for restocking activities",
-      },
-      {
-        title: "User Profiles",
-        description:
-          "implementing user profiles proven useful for managing and tracking employees and part-time job hires. This included efficient management of shift-related financial calculations",
-      },
-      {
-        title: "Analytics and report",
-        description:
-          "Implementing auto generated analytics graphs for weekly/monthly reports",
-      },
-    ],
-    conclusion: "",
-    skillTags: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "REST",
       "TypeScript",
       "Redux",
-      "MUI",
-      "MongoDB",
-      "HTML5",
+      "GraphQL",
+      "Node.js",
+      "Express",
       "Tailwind",
-      "Recharts",
+      "Jest",
+      "Testing Library",
+    ],
+  },
+  {
+    company: "Smunch, Berlin",
+    role: "Medior Frontend Developer",
+    period: "Jan 2020 – Aug 2021",
+    summary:
+      "Online canteen for companies. Teams order lunch from a menu that changes every day.",
+    points: [
+      "Built ordering up to a week in advance",
+      "Added meal allowances so companies could cover part of their team's lunch",
+      "Helped build delivery tracking",
+      "Built UI components in isolation with Storybook",
+      "Refactored older parts of the codebase",
+    ],
+    stack: [
+      "React",
+      "Redux Toolkit",
+      "Node.js",
+      "AWS Lambda",
+      "Serverless",
+      "styled-components",
+      "Storybook",
+      "Jest",
+      "Testing Library",
+    ],
+  },
+  {
+    company: "Zolar GmbH, Berlin",
+    role: "Medior Frontend Developer",
+    period: "Jun 2018 – Jan 2020",
+    summary:
+      "Solar panel company. Worked with backend developers and product managers on the internal tools used by sales and installation teams.",
+    points: [
+      "Internal back office used by installers to plan their trips and panel installations",
+      "Configurator that helps salespeople set up solar panel systems for customers",
+      "Helped design the app's architecture",
+      "Built new features and integrated the REST APIs behind them",
+    ],
+    stack: [
+      "React",
+      "Redux",
+      "JavaScript",
+      "Docker",
+      "styled-components",
+      "Storybook",
+    ],
+  },
+  {
+    company: "MBJ London, Berlin",
+    role: "Junior Frontend Developer",
+    period: "Sep 2015 – Apr 2018",
+    summary:
+      "Agency building web apps and websites for clients across different industries.",
+    points: [
+      "Built responsive client web apps and websites with React, Redux and WordPress, working from the design team's mockups",
+      "Maintained live client projects and fixed the issues they reported",
+      "Worked with senior developers on several projects at once",
+    ],
+    stack: [
+      "JavaScript",
+      "React",
+      "Redux",
+      "jQuery",
+      "WordPress",
+      "HTML",
+      "CSS",
+      "InVision",
+      "Photoshop",
     ],
   },
 ];
 
 export const education = {
-  jobInfo: {
-    company: "OpenClassrooms",
-    jobTitle: "Bachelor-level diploma in Web Development",
-    timeline: "June 2017 — December 2019",
-  },
-  description:
-    "Successfully completed an intensive web development program at OpenClassrooms, a renowned online education platform. The program covered a comprehensive range of topics, equipping me with the skills and knowledge essential for a successful career in web development. Key competencies acquired/improved include:",
-  listItems: [
-    {
-      title: "Project Analysis and Technical Solution Selection",
-      description:
-        "Developed the ability to critically analyze projects and select appropriate technical solutions to meet specific requirements.",
-    },
-    {
-      title: "Technical Architecture Design",
-      description:
-        "Proficient in designing technical architectures using Unified Modeling Language (UML) diagrams to ensure robust and scalable solutions.",
-    },
-    {
-      title: "JavaScript Development (React/Redux)",
-      description:
-        "Mastered the creation of web projects and applications using JavaScript, with a focus on popular frameworks such as React and Redux.",
-    },
-    {
-      title: "Database Querying",
-      description:
-        "Demonstrated competence in querying databases to retrieve and store information efficiently.",
-    },
-    {
-      title: "Frontend Code Optimization",
-      description:
-        "Applied optimization techniques and utilized tools and libraries.",
-    },
-    {
-      title: "Unit and Integration Testing",
-      description:
-        "Implemented rigorous unit and integration testing methodologies to ensure the reliability and stability of developed applications.",
-    },
-    {
-      title: "Project Documentation",
-      description:
-        "Proficient in crafting comprehensive project documentation to facilitate understanding, maintenance, and future development.",
-    },
-    {
-      title: "Performance Optimization",
-      description:
-        "Acquired skills in optimizing application performance to deliver a seamless and responsive user experience.",
-    },
-    {
-      title: "Responsive Interface Design",
-      description:
-        "Developed the ability to create responsive interfaces that adapt seamlessly across various devices, ensuring a consistent user experience.",
-    },
-  ],
-  conclusion:
-    "This education provided a solid foundation in web development, combining theoretical knowledge with practical skills, and has been instrumental in my professional journey in the field.",
-  skillTags: [],
+  school: "OpenClassrooms",
+  degree: "Bachelor-level diploma in Web Development",
+  period: "Jun 2017 – Dec 2019",
+  summary:
+    "Online program covering React and Redux, technical architecture with UML, databases, testing, performance and responsive design.",
 };
+
+export const skills = [
+  {
+    group: "Frontend",
+    items: ["JavaScript", "TypeScript", "React", "Redux", "Next.js", "GraphQL"],
+  },
+  {
+    group: "Backend",
+    items: ["Node.js", "Express", "MongoDB", "Mongoose", "REST"],
+  },
+  {
+    group: "Languages",
+    items: ["English, Czech, Vietnamese (fluent)", "German (intermediate)"],
+  },
+];

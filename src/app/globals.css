@@ -146,11 +146,6 @@ a {
   padding: 0.1rem 0.5rem;
 }
 
-.has-same-height .card {
-  height: 320px;
-  overflow: hidden;
-}
-
 .card-content h3 {
   text-align: center;
 }
@@ -162,16 +157,6 @@ th {
 
 .table-profile td:first-of-type {
   font-weight: bold;
-}
-
-.skills-content .media {
-  margin: 0 !important;
-  padding: 4px !important;
-  border: 0 !important;
-}
-
-.skills-content .progress {
-  height: 4px !important;
 }
 
 .portfolio-container .card {
@@ -189,18 +174,21 @@ th {
   color: #3e8ed0 !important;
 }
 
-.left-border-timeline {
-  border-left: 2px solid rgb(244 244 245);
+.resume-section-title {
+  border-bottom: 1px solid rgb(228 228 231);
+  padding-bottom: 0.5rem;
+  margin-top: 3rem;
+}
+
+.resume-entry {
+  margin-bottom: 1rem;
 }
 
 .resume-list {
+  margin-left: 1.25rem;
   li {
     list-style-type: disc;
   }
-}
-
-.mt-7 {
-  margin-top: 6rem;
 }
 
 .fancy-title {
