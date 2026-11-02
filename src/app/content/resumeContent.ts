@@ -18,7 +18,7 @@ export const workHistory: Job[] = [
   {
     company: "Finshape",
     role: "Fullstack Developer",
-    period: "Jul 2024 – present",
+    period: "Mar 2024 – Dec 2026",
     summary:
       "Worked on two products for DBOS, Finshape's core banking platform, across the frontend and backend with a focus on the frontend.",
     points: [],
@@ -66,14 +66,15 @@ export const workHistory: Job[] = [
       "Turborepo",
       "Vitest",
       "Playwright",
+      "Claude",
     ],
   },
   {
     company: "Asia&Go - OC Lužiny - Prague",
     role: "Software Engineer",
-    period: "Jul 2022 – Aug 2026",
+    period: "Feb 2026 – present",
     summary:
-      "Built a point-of-sale system from scratch for an Asian import grocery retailer located in Obchodní Centrum Lužiny, as an Electron desktop app with React, TypeScript and SQLite.",
+      "Built a point-of-sale system for an Asian import grocery retailer in Obchodní Centrum Lužiny, as an Electron desktop app with React, TypeScript and SQLite.",
     points: [
       "Payment terminal integration: connected an Ingenico card terminal over TCP using the IFSF POS-EPS protocol, including reversals, daily reconciliation and recovery of card charges when saving a sale fails",
       "Checkout: barcode scanning, discounts, refunds, Czech cash rounding and real-time stock updates",
@@ -90,6 +91,30 @@ export const workHistory: Job[] = [
       "Node.js",
       "SQLite",
       "Mantine UI",
+    ],
+  },
+  {
+    company: "Kieu s.r.o., Prague",
+    role: "Fullstack Developer",
+    period: "Jul 2022 – Jan 2024",
+    summary:
+      "Built a point-of-sale system for a grocery retailer from scratch. It runs as a PWA on both desktop and phones.",
+    points: [
+      "Checkout with real-time stock updates",
+      "Barcode scanning on phones for restocking",
+      "Employee profiles, including shift-based pay calculations",
+      "Weekly and monthly reports with generated charts",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "MUI",
+      "Tailwind",
+      "Recharts",
     ],
   },
   {
@@ -200,11 +225,47 @@ export const education = {
 export const skills = [
   {
     group: "Frontend",
-    items: ["JavaScript", "TypeScript", "React", "Redux", "Next.js", "GraphQL"],
+    items: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Redux",
+      "Zustand",
+      "TanStack Query",
+      "Tailwind",
+      "Storybook",
+    ],
   },
   {
     group: "Backend",
-    items: ["Node.js", "Express", "MongoDB", "Mongoose", "REST"],
+    items: [
+      "Node.js",
+      "Express",
+      "REST",
+      "GraphQL",
+      "SQLite",
+      "MongoDB",
+      "AWS Lambda",
+    ],
+  },
+  {
+    group: "Desktop and low-code",
+    items: ["Electron", "Node-RED"],
+  },
+  {
+    group: "Testing and tooling",
+    items: [
+      "Jest",
+      "Vitest",
+      "Playwright",
+      "Testing Library",
+      "Docker",
+      "Turborepo",
+      "Git",
+      "Claude Code",
+      "AI-assisted development",
+      "AI code review",
+    ],
   },
   {
     group: "Languages",
