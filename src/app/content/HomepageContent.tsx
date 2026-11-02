@@ -33,7 +33,19 @@ export default function HomepageContent() {
         <Link href="/resume">
           <span className="title-highlight has-background-dark">resume</span>
         </Link>{" "}
-        is right here and I'd love to hear from you.
+        is right here and I'd love to hear from you. You can reach me at{" "}
+        <a href="mailto:iam@mike-le.info">
+          <span className="title-highlight has-background-dark fancy-title">
+            iam@mike-le.info
+          </span>
+        </a>{" "}
+        or{" "}
+        <a href="tel:+420776690507">
+          <span className="title-highlight has-background-dark fancy-title">
+            +420 776 690 507
+          </span>
+        </a>
+        .
       </p>
 
       {/*
