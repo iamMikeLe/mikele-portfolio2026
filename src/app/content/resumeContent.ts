@@ -17,7 +17,7 @@ export type Job = {
 
 export const workHistory: Job[] = [
   {
-    company: "Finshape",
+    company: "Finshape - Prague",
     role: "Software Engineer",
     period: "Mar 2024 – Dec 2026",
     summary:
