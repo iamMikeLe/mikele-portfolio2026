@@ -3,7 +3,8 @@
 Source page: [/resume](/resume)
 
 These are products Mike built or worked on at his jobs, as listed on his resume. The site does not
-list personal or open-source projects.
+describe personal or open-source projects. Its navigation links to two other sites, "Eat With Mike"
+(https://eatwith.mike-le.info/) and "Football With Mike" (https://fotbal.mike-le.info/).
 
 ## DBOS configuration tool (Finshape)
 

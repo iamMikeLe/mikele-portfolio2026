@@ -12,13 +12,13 @@ Facts about Mike Le that the "Ask about Mike" chat answers from. The ingestion s
 ## What does not belong here
 
 - Employer or client code, internal names or URLs, private repositories.
-- Personal data beyond the published email, phone number and LinkedIn profile.
+- Anything private: only what the site already publishes.
 - Anything not yet confirmed as public.
 
 ## Files
 
-- `experience.md` - work history and education (`/resume`)
+- `experience.md` - work history and education (`/resume`, `/hire-me`)
 - `projects.md` - products built at work (`/resume`)
-- `skills.md` - technologies and languages (`/resume`)
-- `about.md` - background and what Mike looks for (`/hire-me`)
-- `contact-and-availability.md` - how to reach Mike (`/`)
+- `skills.md` - technologies and languages (`/resume`, `/hire-me`)
+- `about.md` - background and what Mike looks for (`/hire-me`, `/resume`, `/`)
+- `contact-and-availability.md` - how to reach Mike (`/`, `/hire-me`, `/resume`)

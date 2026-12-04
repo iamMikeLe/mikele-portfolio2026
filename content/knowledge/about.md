@@ -1,6 +1,6 @@
 # About Mike
 
-Source page: [/hire-me](/hire-me)
+Source pages: [/hire-me](/hire-me), [/resume](/resume), [/](/)
 
 Mike Le is a fullstack developer with over ten years of experience, mostly on the frontend with some
 backend.

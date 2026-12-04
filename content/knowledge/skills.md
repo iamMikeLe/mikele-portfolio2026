@@ -1,6 +1,6 @@
 # Skills
 
-Source page: [/resume](/resume)
+Source pages: [/resume](/resume), [/hire-me](/hire-me)
 
 ## Frontend
 

@@ -1,6 +1,6 @@
 # Experience
 
-Source page: [/resume](/resume)
+Source pages: [/resume](/resume), [/hire-me](/hire-me)
 
 Mike Le is a fullstack developer with over ten years of experience, mostly on the frontend with some
 backend.
