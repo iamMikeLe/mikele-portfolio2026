@@ -10,20 +10,20 @@ export default function HomepageContent() {
       </p>
 
       <p className="subtitle is-5">
-        You've likely found your way here via my resume or LinkedIn profile. If
+        You&apos;ve likely found your way here via my resume or LinkedIn profile. If
         so, welcome to my little corner of the internet! And good timing,
         because{" "}
         <span className="title-highlight has-background-dark">
-          I'm looking for a new job!
+          I&apos;m looking for a new job!
         </span>
       </p>
 
       <p className="subtitle is-5">
-        The last two years have been a bit crazy, haven't they? AI went from
+        The last two years have been a bit crazy, haven&apos;t they? AI went from
         writing me funny poems to writing my pull requests, and every Monday
-        there's a new tool that makes last Friday's tool obsolete. I now spend a
-        good part of my day reviewing code from something that's extremely
-        confident and occasionally invents a library. I'm doing my best to stay
+        there&apos;s a new tool that makes last Friday&apos;s tool obsolete. I now spend a
+        good part of my day reviewing code from something that&apos;s extremely
+        confident and occasionally invents a library. I&apos;m doing my best to stay
         updated and sane. The updated part is not so bad. The sane part...
         mostly I guess.
       </p>
@@ -33,7 +33,7 @@ export default function HomepageContent() {
         <Link href="/resume">
           <span className="title-highlight has-background-dark">resume</span>
         </Link>{" "}
-        is right here and I'd love to hear from you. You can reach me at{" "}
+        is right here and I&apos;d love to hear from you. You can reach me at{" "}
         <a href="mailto:iam@mike-le.info">
           <span className="title-highlight has-background-dark fancy-title">
             iam@mike-le.info
