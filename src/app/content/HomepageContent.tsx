@@ -82,13 +82,7 @@ export default function HomepageContent() {
         and contact me. I&apos;m always up for a chat, especially if it&apos;s
         about exciting new job opportunities!
       </p>
-
-        <p className="subtitle is-5">
-        For a deeper insight into my thoughts and experiences, feel free to
-        check out my blog about tech insights, which is currently empty, because
-        I just build this website. But worry not for I shall add content one
-        day.
-      </p> */}
+      */}
     </div>
   );
 }

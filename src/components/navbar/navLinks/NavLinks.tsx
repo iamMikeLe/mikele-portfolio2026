@@ -15,10 +15,6 @@ const navLinks = [
     name: "Cover letter",
     href: "/hire-me",
   },
-  /*  {
-    name: "Blog",
-    href: "/blog",
-  }, */
 ];
 
 const externalLinks = [
