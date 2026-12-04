@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Mike's Territory",
-  description: "Mikes portfolio website",
+  description: "Mike's portfolio website",
 };
 
 export default function RootLayout({
