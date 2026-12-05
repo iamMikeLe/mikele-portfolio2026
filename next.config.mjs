@@ -1,11 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    domains: [
-      "eatwithmikele-bucket.s3.eu-central-1.amazonaws.com",
-      "picsum.photos",
-    ],
-  },
+  // Stop `next dev` from generating AGENTS.md in the repo.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
