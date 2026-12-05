@@ -2,13 +2,16 @@ import Navbar from "@/components/navbar/Navbar";
 import "bulma/css/bulma.min.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "./styles/base.css";
+import "./styles/sections.css";
+import "./styles/resume.css";
+import "./styles/print.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Mike's Territory",
-  description: "Mikes portfolio website",
+  description: "Mike's portfolio website",
 };
 
 export default function RootLayout({
