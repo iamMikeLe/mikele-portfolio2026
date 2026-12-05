@@ -19,7 +19,7 @@ self-hosted LLM and a RAG index (see the task list in `README.md`).
 ```text
 src/app/              App Router routes: page.tsx per route (home, resume, hire-me, blog), layout.tsx
 src/app/content/      page copy and resume data (resumeContent.ts, HomepageContent.tsx)
-src/app/globals.css   site-wide styles on top of Bulma
+src/app/styles/     site-wide styles on top of Bulma, split by area (base, sections, resume, print)
 src/components/       shared components (navbar)
 src/assets/images/    images imported by pages
 ```
@@ -49,7 +49,7 @@ Planned by the task list: `src/app/api/` (chat route), `content/knowledge/` (pub
 - Strict TypeScript (`strict`, `noUncheckedIndexedAccess`): no `any`, no `as` casts except `as const`
   (partial mocks in tests excepted), no `@ts-ignore` / `@ts-expect-error` without a one-line reason.
 - `useMemo` / `useCallback` only for measurably expensive work or memoized children.
-- Styling: Bulma classes first, then site-wide rules in `src/app/globals.css`. No CSS-in-JS.
+- Styling: Bulma classes first, then site-wide rules in `src/app/styles/`. No CSS-in-JS.
 
 ## Branches and commits
 

@@ -1,0 +1,10 @@
+.section-heading {
+  text-align: center;
+  margin-top: 1em;
+  margin-bottom: 6em;
+}
+
+.tabs li.is-active a {
+  border-bottom-color: #ec7500 !important;
+  color: #363636 !important;
+}
