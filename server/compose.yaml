@@ -18,13 +18,21 @@ services:
       - ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
-    env_file: .env
+      CHAT_MODEL: ${CHAT_MODEL:-llama3.2:3b-instruct-q4_K_M}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        until ollama list >/dev/null 2>&1; do sleep 2; done
-        ollama pull "$${CHAT_MODEL}" && ollama pull "$${EMBEDDING_MODEL}"
-        ollama run "$${CHAT_MODEL}" "Hi" >/dev/null || true # server keep-alive is -1: stays loaded
+        set -e
+        tries=0
+        until ollama list >/dev/null 2>&1; do
+          tries=$$((tries + 1))
+          [ "$$tries" -le 60 ] || { echo "ollama did not start" >&2; exit 1; }
+          sleep 2
+        done
+        ollama pull "$${CHAT_MODEL}"
+        ollama pull "$${EMBEDDING_MODEL}"
+        ollama run "$${CHAT_MODEL}" "Hi" >/dev/null # server keep-alive is -1: stays loaded
     restart: "no"
 
   qdrant:

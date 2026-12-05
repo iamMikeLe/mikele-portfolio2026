@@ -1,25 +1,27 @@
-# Every route requires "Authorization: Bearer <SHARED_SECRET>".
+# Every route requires "Authorization: Bearer <SHARED_SECRET>"; only the routes below exist.
+# "route" keeps the directives in the written order, so the secret check runs first.
 :8080 {
-	@unauthorized not header Authorization "Bearer {$SHARED_SECRET}"
-	respond @unauthorized "Unauthorized" 401
+	route {
+		@unauthorized not header Authorization "Bearer {$SHARED_SECRET}"
+		respond @unauthorized "Unauthorized" 401
 
-	# Models currently loaded in memory; an empty "models" list means not loaded.
-	handle /health {
-		rewrite * /api/ps
-		reverse_proxy ollama:11434
-	}
+		# Models currently loaded in memory; an empty "models" list means not loaded.
+		@health method GET path /health
+		rewrite @health /api/ps
+		reverse_proxy @health ollama:11434
 
-	# Chat and embeddings: /ollama/api/chat, /ollama/api/embed
-	handle_path /ollama/* {
-		reverse_proxy ollama:11434 {
+		# Chat and embeddings.
+		@ollama method POST path /ollama/api/chat /ollama/api/embed
+		uri @ollama strip_prefix /ollama
+		reverse_proxy @ollama ollama:11434 {
 			flush_interval -1
 		}
-	}
 
-	# Vector store, used by the ingestion script.
-	handle_path /qdrant/* {
-		reverse_proxy qdrant:6333
-	}
+		# Vector search for retrieval. Ingestion runs inside the compose network, not through here.
+		@qdrant method POST path_regexp qdrant ^/qdrant/collections/[^/]+/points/(search|query)$
+		uri @qdrant strip_prefix /qdrant
+		reverse_proxy @qdrant qdrant:6333
 
-	respond "Not found" 404
+		respond "Not found" 404
+	}
 }

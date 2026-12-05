@@ -5,10 +5,13 @@ Vercel `/api/chat` route is the only client; every request needs the shared secr
 
 ```text
 Vercel /api/chat --HTTPS--> Cloudflare Tunnel --> proxy (Caddy, checks secret)
-                                                   |-- /ollama/*  -> Ollama (chat + embeddings)
-                                                   |-- /qdrant/*  -> Qdrant (vector store)
-                                                   `-- /health    -> Ollama's list of loaded models
+                                                   |-- POST /ollama/api/chat, /ollama/api/embed -> Ollama
+                                                   |-- POST /qdrant/collections/*/points/search|query -> Qdrant
+                                                   `-- GET /health -> Ollama's list of loaded models
 ```
+
+Only those routes exist; everything else is 404. Ingestion (T10) runs on the server inside the
+compose network, so it needs no route.
 
 No router ports are opened: the tunnel container dials out to Cloudflare. The proxy is published
 only on `127.0.0.1:8080` of the server, for local checks.
@@ -54,13 +57,15 @@ tokens/s or more).
 5. Run the smoke check against the local proxy, then against the public address:
 
    ```bash
-   SHARED_SECRET=<secret> ./smoke.sh
-   SHARED_SECRET=<secret> ./smoke.sh https://<tunnel-hostname>
+   ./smoke.sh
+   ./smoke.sh https://<tunnel-hostname>
    ```
 
-   Expected: both unauthenticated checks print `401`, `/health` returns a `models` list that contains
-   the chat model, the embedding call and the vector store return `200`.
-6. Set `SHARED_SECRET` and the tunnel's URL as server-side env vars on Vercel (used by T8).
+   The script reads the secret from `.env` (or `SHARED_SECRET` in the environment). Expected: every
+   check without or with a wrong secret prints `401`, an unknown route prints `404`, the embedding
+   call prints `200`, and `/health` returns a `models` list that contains the chat model.
+6. Set `LLM_SERVER_URL` (the tunnel's URL) and `LLM_SERVER_SECRET` (the same value as
+   `SHARED_SECRET`) as server-side env vars on Vercel (read by the `/api/chat` route, T8).
 
 ## Health
 
@@ -82,5 +87,5 @@ docker compose run --rm model-setup               # re-pull models after changin
 docker image prune -f
 ```
 
-Rotate the secret by changing `SHARED_SECRET` in `.env` and on Vercel, then
+Rotate the secret by changing `SHARED_SECRET` in `.env` and `LLM_SERVER_SECRET` on Vercel, then
 `docker compose up -d proxy`.
