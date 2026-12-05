@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  education,
-  skills,
-  workHistory,
-  type Job,
-} from "../content/resumeContent";
+import { education, skills, workHistory, type Job } from "../content/resumeContent";
 import PrintButton from "./PrintButton";
 
 export const metadata: Metadata = {
@@ -12,19 +7,13 @@ export const metadata: Metadata = {
 };
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="title is-5 has-text-weight-semibold resume-section-title">
-      {children}
-    </h3>
-  );
+  return <h3 className="title is-5 has-text-weight-semibold resume-section-title">{children}</h3>;
 }
 
 function EntryTitle({ children }: { children: React.ReactNode }) {
   return (
     <p className="has-text-weight-medium mb-1">
-      <span className="title-highlight has-background-dark fancy-title">
-        {children}
-      </span>
+      <span className="title-highlight has-background-dark fancy-title">{children}</span>
     </p>
   );
 }
@@ -81,14 +70,11 @@ export default function HireMe() {
       <div className="container is-max-desktop">
         <header className="mb-6">
           <h2 className="title is-3 has-text-weight-normal">
-            <span className="title-highlight has-background-dark fancy-title">
-              Mike Le
-            </span>
+            <span className="title-highlight has-background-dark fancy-title">Mike Le</span>
           </h2>
           <p className="subtitle is-5 mb-4">Fullstack Developer</p>
           <p className="resume-contact">
-            iam@mike-le.info | +420 776 690 507 | mike-le.info |
-            linkedin.com/in/iammikele
+            iam@mike-le.info | +420 776 690 507 | mike-le.info | linkedin.com/in/iammikele
           </p>
         </header>
 
