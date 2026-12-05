@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Create dated release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git tag --points-at "$GITHUB_SHA" | grep -q '^v'; then
+            echo "This commit already has a release tag."
+            exit 0
+          fi
+          base="v$(date -u +%Y.%m.%d)"
+          tag="$base"
+          count=2
+          while git rev-parse -q --verify "refs/tags/$tag" > /dev/null; do
+            tag="$base.$count"
+            count=$((count + 1))
+          done
+          gh release create "$tag" --target "$GITHUB_SHA" --generate-notes --title "$tag"

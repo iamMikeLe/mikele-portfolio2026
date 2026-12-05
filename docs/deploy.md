@@ -8,6 +8,9 @@ every PR gets a preview deployment. The home server runs only the LLM (see `serv
 `main` is behind `develop` and still has the old monorepo setup, so a production build from it fails at
 `npm install`. Before the first production deploy, open a PR from `develop` into `main` and merge it.
 
+Each merge into `main` gets a dated tag (`vYYYY.MM.DD`, with `.2`, `.3` for further releases the same
+day) and a GitHub release with generated notes. Use them to see what went live and when.
+
 ## One-time setup
 
 1. In Vercel, choose **Add New > Project** and import the `iamMikeLe/mikele-portfolio2026` repository.
