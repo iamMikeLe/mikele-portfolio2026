@@ -26,6 +26,14 @@ const externalLinks = [
     name: "Football With Mike",
     href: "https://fotbal.mike-le.info/",
   },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/iammikele/",
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/iamMikeLe",
+  },
 ];
 
 export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
@@ -46,7 +54,7 @@ export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
             ))}
             {externalLinks.map((externalLink) => (
               <li key={externalLink.name}>
-                <Link href={externalLink.href} target="_blank">
+                <Link href={externalLink.href} target="_blank" rel="noopener noreferrer">
                   {externalLink.name}
                 </Link>
               </li>

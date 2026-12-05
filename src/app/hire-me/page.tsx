@@ -22,8 +22,12 @@ export default function MyJourney() {
             <p className="subtitle is-5 mt-4">
               I like building software, but it&apos;s not my whole life. I have kids, which is{" "}
               <span className="title-highlight has-background-dark">delightful chaos</span>, I play
-              soccer with friends, and I like getting outside. I also enjoy a good debate about the
-              purpose of life and why people believe what they believe, so consider yourself warned.
+              soccer with friends, and I like getting outside. I also sing, enthusiastically.{" "}
+              <span className="title-highlight has-background-dark">
+                Whether it&apos;s any good isn&apos;t covered by my warranty.
+              </span>{" "}
+              And I enjoy a good debate about the purpose of life and why people believe what they
+              believe, so consider yourself warned.
             </p>
 
             <p className="subtitle is-5 mt-4">
