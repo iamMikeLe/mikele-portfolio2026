@@ -17,8 +17,8 @@ visitors' questions about me, using a small LLM and a RAG index running on my ow
 - **T3: Quality gate.** Add `typecheck`, `lint`, `format:check` and a `check` script that runs them in
   order. Add Prettier.
 - **T4: Remove the blog page.** The unused `/blog` page and its commented-out navigation entry are removed.
-- **T5: Deploy.** Deploy the site (Vercel or my server), connect the domain, and write the steps
-  in `docs/deploy.md`.
+- **T5: Deploy.** The site deploys to Vercel: `main` goes to production, PRs get previews, and the
+  steps (domain, env vars, rollback) are in `docs/deploy.md`.
 
 ### Phase 2: AI chat ("Ask about Mike")
 
