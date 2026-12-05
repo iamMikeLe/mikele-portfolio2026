@@ -9,7 +9,7 @@ export default function MyJourney() {
   return (
     <section className="section">
       <div className="section-heading has-text-centered">
-        <h3 className="title is-3 has-text-weight-normal">Why Me?</h3>
+        <h1 className="title is-3 has-text-weight-normal">Why Me?</h1>
       </div>
 
       <div className="container">
@@ -33,7 +33,7 @@ export default function MyJourney() {
               I think that&apos;s why I like this job. Good software takes a boring task off
               someone&apos;s plate, like sorting out their finances, queuing to order food or making
               sense of a pile of data, so they can go and do something they care about.{" "}
-              <span className="title-highlight has-background-dark">
+              <span className="title-highlight has-background-dark fancy-title">
                 That&apos;s the kind of software I&apos;d like to build.
               </span>
             </p>
@@ -49,8 +49,14 @@ export default function MyJourney() {
 
             <p className="subtitle is-5 mt-4">
               If you made it this far, we&apos;ll probably get along. You can reach me at{" "}
-              <a href="mailto:iam@mike-le.info">iam@mike-le.info</a> |{" "}
-              <a href="tel:+420776690507">+420 776 690 507</a>.
+              <a className="text-link" href="mailto:iam@mike-le.info">
+                iam@mike-le.info
+              </a>{" "}
+              |{" "}
+              <a className="text-link" href="tel:+420776690507">
+                +420 776 690 507
+              </a>
+              .
             </p>
           </div>
         </div>

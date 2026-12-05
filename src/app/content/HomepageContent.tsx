@@ -26,7 +26,7 @@ export default function HomepageContent() {
 
       <p className="subtitle is-5">
         If you still need a human in the loop, I&apos;d love to hear from you. You can
-        also reach me on <a href="tel:+420776690507">+420 776 690 507</a>.
+        also reach me on <a className="text-link" href="tel:+420776690507">+420 776 690 507</a>.
       </p>
 
       <div className="buttons">

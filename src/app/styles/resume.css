@@ -20,7 +20,8 @@
   text-decoration-color: #ec7500;
 }
 
-.resume-contact a {
+.resume-contact a,
+a.text-link {
   text-decoration: underline;
   text-decoration-color: #ec7500;
   text-underline-offset: 3px;

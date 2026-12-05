@@ -9,7 +9,7 @@ import "./styles/print.css";
 
 const merriweather = Merriweather({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["400", "700"],
   display: "swap",
   variable: "--font-merriweather",
 });
