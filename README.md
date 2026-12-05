@@ -1,6 +1,6 @@
 # mikele-portfolio2026
 
-My personal portfolio: home, resume, hire-me and blog pages, built with Next.js, React and Bulma.
+My personal portfolio: home, resume and hire-me pages, built with Next.js, React and Bulma.
 It is moving out of the `mikele-mono` monorepo (git history kept). Next it gets an AI chat that answers
 visitors' questions about me, using a small LLM and a RAG index running on my own server.
 
@@ -16,8 +16,7 @@ visitors' questions about me, using a small LLM and a RAG index running on my ow
   doesn't use.
 - **T3: Quality gate.** Add `typecheck`, `lint`, `format:check` and a `check` script that runs them in
   order. Add Prettier.
-- **T4: Tidy the blog page.** `/blog` is a commented-out template. Either hide it from the navigation
-  until there are posts, or turn it into a simple post list.
+- **T4: Remove the blog page.** The unused `/blog` page and its commented-out navigation entry are removed.
 - **T5: Deploy.** Deploy the site (Vercel or my server), connect the domain, and write the steps
   in `docs/deploy.md`.
 
