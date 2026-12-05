@@ -6,3 +6,6 @@ out/
 !.env.example
 .DS_Store
 .vercel
+.claude/worktrees/
+.claude/settings.local.json
+next-env.d.ts
