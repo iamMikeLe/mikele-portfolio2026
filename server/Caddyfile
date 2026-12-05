@@ -1,0 +1,25 @@
+# Every route requires "Authorization: Bearer <SHARED_SECRET>".
+:8080 {
+	@unauthorized not header Authorization "Bearer {$SHARED_SECRET}"
+	respond @unauthorized "Unauthorized" 401
+
+	# Models currently loaded in memory; an empty "models" list means not loaded.
+	handle /health {
+		rewrite * /api/ps
+		reverse_proxy ollama:11434
+	}
+
+	# Chat and embeddings: /ollama/api/chat, /ollama/api/embed
+	handle_path /ollama/* {
+		reverse_proxy ollama:11434 {
+			flush_interval -1
+		}
+	}
+
+	# Vector store, used by the ingestion script.
+	handle_path /qdrant/* {
+		reverse_proxy qdrant:6333
+	}
+
+	respond "Not found" 404
+}
