@@ -72,9 +72,11 @@ export default function HireMe() {
           <h2 className="title is-3 has-text-weight-normal">
             <span className="title-highlight has-background-dark fancy-title">Mike Le</span>
           </h2>
-          <p className="subtitle is-5 mb-4">Fullstack Developer</p>
+          <p className="subtitle is-5 mb-4">Fullstack Developer · Prague, Czech Republic</p>
           <p className="resume-contact">
-            iam@mike-le.info | +420 776 690 507 | mike-le.info | linkedin.com/in/iammikele
+            iam@mike-le.info | +420 776 690 507 | mike-le.info |{" "}
+            <a href="https://www.linkedin.com/in/iammikele/">linkedin.com/in/iammikele</a> |{" "}
+            <a href="https://github.com/iamMikeLe">github.com/iamMikeLe</a>
           </p>
         </header>
 
