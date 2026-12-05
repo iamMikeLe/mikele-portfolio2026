@@ -1,6 +1,6 @@
 # Projects
 
-Source page: [/resume](/resume)
+Source pages: [/resume](/resume), [/](/)
 
 These are products Mike built or worked on at his jobs, as listed on his resume. The site does not
 describe personal or open-source projects. Its navigation links to two other sites, "Eat With Mike"

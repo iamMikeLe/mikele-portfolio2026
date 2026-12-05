@@ -18,7 +18,7 @@ Facts about Mike Le that the "Ask about Mike" chat answers from. The ingestion s
 ## Files
 
 - `experience.md` - work history and education (`/resume`, `/hire-me`)
-- `projects.md` - products built at work (`/resume`)
+- `projects.md` - products built at work (`/resume`, `/`)
 - `skills.md` - technologies and languages (`/resume`, `/hire-me`)
 - `about.md` - background and what Mike looks for (`/hire-me`, `/resume`, `/`)
 - `contact-and-availability.md` - how to reach Mike (`/`, `/hire-me`, `/resume`)
