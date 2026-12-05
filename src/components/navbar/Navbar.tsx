@@ -10,9 +10,7 @@ export default function Navbar() {
         <div className="container">
           <div className="navbar-brand">
             <span
-              className={`navbar-burger burger ${
-                isMenuActive ? "is-active" : ""
-              }`}
+              className={`navbar-burger burger ${isMenuActive ? "is-active" : ""}`}
               data-target="navbarMenu"
               onClick={() => setIsMenuActive(!isMenuActive)}
             >
