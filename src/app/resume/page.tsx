@@ -3,7 +3,9 @@ import { education, skills, workHistory, type Job } from "../content/resumeConte
 import PrintButton from "./PrintButton";
 
 export const metadata: Metadata = {
-  title: "Mike Le - Resume",
+  title: "Resume",
+  description:
+    "Mike Le's resume: fullstack developer in Prague with over ten years of experience, mostly frontend.",
 };
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -11,11 +13,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 }
 
 function EntryTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="has-text-weight-medium mb-1">
-      <span className="title-highlight has-background-dark fancy-title">{children}</span>
-    </p>
-  );
+  return <p className="has-text-weight-semibold mb-1">{children}</p>;
 }
 
 function PointList({ points }: { points: string[] }) {
