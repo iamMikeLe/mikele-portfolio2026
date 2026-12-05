@@ -1,5 +1,6 @@
 # Every route requires "Authorization: Bearer <SHARED_SECRET>"; only the routes below exist.
-# "route" keeps the directives in the written order, so the secret check runs first.
+# "route" keeps the directives in the written order, so the secret check runs first. Each route is
+# its own "handle" block, so its matcher is checked before the path is rewritten.
 :8080 {
 	route {
 		@unauthorized not header Authorization "Bearer {$SHARED_SECRET}"
@@ -7,20 +8,29 @@
 
 		# Models currently loaded in memory; an empty "models" list means not loaded.
 		@health method GET path /health
-		rewrite @health /api/ps
-		reverse_proxy @health ollama:11434
+		handle @health {
+			rewrite * /api/ps
+			reverse_proxy ollama:11434
+		}
 
 		# Chat and embeddings.
 		@ollama method POST path /ollama/api/chat /ollama/api/embed
-		uri @ollama strip_prefix /ollama
-		reverse_proxy @ollama ollama:11434 {
-			flush_interval -1
+		handle @ollama {
+			uri strip_prefix /ollama
+			reverse_proxy ollama:11434 {
+				flush_interval -1
+			}
 		}
 
 		# Vector search for retrieval. Ingestion runs inside the compose network, not through here.
-		@qdrant method POST path_regexp qdrant ^/qdrant/collections/[^/]+/points/(search|query)$
-		uri @qdrant strip_prefix /qdrant
-		reverse_proxy @qdrant qdrant:6333
+		# The Qdrant API key is added here and never leaves the server.
+		@qdrant method POST path_regexp qdrant ^/qdrant/collections/[A-Za-z0-9_-]+/points/(search|query)$
+		handle @qdrant {
+			uri strip_prefix /qdrant
+			reverse_proxy qdrant:6333 {
+				header_up api-key {$QDRANT__SERVICE__API_KEY}
+			}
+		}
 
 		respond "Not found" 404
 	}

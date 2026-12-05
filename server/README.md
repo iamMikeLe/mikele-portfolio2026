@@ -51,7 +51,9 @@ tokens/s or more).
 1. Install Docker Engine with the Compose plugin on the server.
 2. Create a tunnel in the Cloudflare Zero Trust dashboard (Networks > Tunnels > Create, "Cloudflared").
    Copy its token. Add a public hostname for it pointing to the service `http://proxy:8080`.
-3. `cp .env.example .env`, then set `SHARED_SECRET` (`openssl rand -hex 32`) and `TUNNEL_TOKEN`.
+3. `cp .env.example .env`, then set `SHARED_SECRET` and `QDRANT__SERVICE__API_KEY` (each
+   `openssl rand -hex 32`) and `TUNNEL_TOKEN`. The proxy adds the Qdrant key upstream, so clients
+   never see it.
 4. `docker compose up -d`. The first start downloads the images and models; follow it with
    `docker compose logs -f model-setup`.
 5. Run the smoke check against the local proxy, then against the public address:
@@ -63,7 +65,8 @@ tokens/s or more).
 
    The script reads the secret from `.env` (or `SHARED_SECRET` in the environment). Expected: every
    check without or with a wrong secret prints `401`, an unknown route prints `404`, the embedding
-   call prints `200`, and `/health` returns a `models` list that contains the chat model.
+   call prints `200`, the search check prints `200` (or says it is skipped until the ingestion script
+   creates the collection), and `/health` returns a `models` list that contains the chat model.
 6. Set `LLM_SERVER_URL` (the tunnel's URL) and `LLM_SERVER_SECRET` (the same value as
    `SHARED_SECRET`) as server-side env vars on Vercel (read by the `/api/chat` route, T8).
 

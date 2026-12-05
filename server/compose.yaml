@@ -38,6 +38,8 @@ services:
   qdrant:
     image: qdrant/qdrant:latest
     restart: unless-stopped
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT__SERVICE__API_KEY:?Set QDRANT__SERVICE__API_KEY in server/.env}
     volumes:
       - qdrant-data:/qdrant/storage
 
@@ -49,6 +51,7 @@ services:
       - qdrant
     environment:
       SHARED_SECRET: ${SHARED_SECRET:?Set SHARED_SECRET in server/.env}
+      QDRANT__SERVICE__API_KEY: ${QDRANT__SERVICE__API_KEY:?Set QDRANT__SERVICE__API_KEY in server/.env}
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
