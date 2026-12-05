@@ -3,6 +3,11 @@
 The site is a standard Next.js app hosted on Vercel (Hobby plan). `main` deploys to production and
 every PR gets a preview deployment. The home server runs only the LLM (see `server/`), never the site.
 
+## First release to `main`
+
+`main` is behind `develop` and still has the old monorepo setup, so a production build from it fails at
+`npm install`. Before the first production deploy, open a PR from `develop` into `main` and merge it.
+
 ## One-time setup
 
 1. In Vercel, choose **Add New > Project** and import the `iamMikeLe/mikele-portfolio2026` repository.
@@ -10,15 +15,19 @@ every PR gets a preview deployment. The home server runs only the LLM (see `serv
    `npm run build`, no output directory override.
 3. Under **Settings > Git**, set the production branch to `main`. Pull requests (against `develop` or
    any other branch) then get preview deployments, and Vercel comments the preview URL on the PR.
-4. Deploy once and open the `*.vercel.app` URL to check the site.
+4. Make sure the project's Node.js version (**Settings > Build and Deployment**) is 20.9 or later, as
+   Next 16 needs it. The default is fine.
+5. Once the first release above is merged, Vercel builds production from `main`. Open the
+   `*.vercel.app` URL to check the site. Until then, `develop` changes appear only as previews.
 
 ## Domain
 
-1. In **Settings > Domains**, add the site's domain (and `www.` if wanted; Vercel redirects one to the other).
-2. At the DNS provider, add the records Vercel shows: an `A` record for the apex domain and a `CNAME`
-   for `www`. Use the exact values from the Domains page, as they can change.
+1. In **Settings > Domains**, add `mike-le.info` and `www.mike-le.info`, with `www` redirecting to the apex.
+2. Keep the current DNS provider and add only the apex `A` record and the `www` `CNAME` that Vercel
+   shows. Don't move the nameservers to Vercel, and don't touch the existing `eatwith.` and `fotbal.`
+   records. Use the exact values from the Domains page, as they can change.
 3. Wait until the Domains page shows the domain as valid. Vercel issues the HTTPS certificate on its own.
-4. Open `https://<domain>` and check that the padlock shows and `http://` redirects to `https://`.
+4. Open `https://mike-le.info` and check that the padlock shows and `http://` redirects to `https://`.
 
 ## Environment variables
 
@@ -35,10 +44,11 @@ apply to the next deployment; redeploy to pick them up. Never commit real values
 
 ## Rolling back
 
-1. Open the project's **Deployments** tab.
-2. Find the last good production deployment, open its menu and choose **Promote to Production**
-   (or **Instant Rollback**).
-3. The domain switches back at once without a rebuild. Then fix the problem on a branch and merge it.
+Vercel's behaviour at the time of writing:
 
-Rolling back stops automatic promotion of new deployments until you promote one again, so promote the
-fixed deployment when it is ready.
+1. Open the project's **Deployments** tab.
+2. **Instant Rollback** switches production back to the previous production deployment at once,
+   without a rebuild. On Hobby it only reaches the previous production deployment.
+3. **Promote to Production** on an older or preview deployment starts a new production build.
+4. Then fix the problem on a branch and merge it. After an Instant Rollback, new deployments are not
+   promoted automatically until you promote one.
