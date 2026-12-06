@@ -13,7 +13,7 @@ async function expectReallyVisible(locator: Locator) {
   expect(isTopmost, "element is covered or clipped").toBe(true);
 }
 
-const appNames = ["Eat With Mike", "Football With Mike", "Old portfolio (2024)"];
+const appNames = ["Eat With Mike", "Football With Mike", "Old portfolio (2018)"];
 
 test.describe("desktop", () => {
   test.use({ viewport: { width: 1280, height: 800 } });

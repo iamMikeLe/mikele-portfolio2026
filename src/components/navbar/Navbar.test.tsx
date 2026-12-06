@@ -60,7 +60,7 @@ describe("Navbar", () => {
         "href",
         "https://fotbal.mike-le.info/",
       );
-      expect(screen.getByRole("link", { name: "Old portfolio (2024) ↗" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Old portfolio (2018) ↗" })).toHaveAttribute(
         "href",
         "https://oldportfolio.mike-le.info/",
       );
