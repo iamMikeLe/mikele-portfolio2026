@@ -26,7 +26,8 @@ day) and a GitHub release with generated notes. Use them to see what went live a
 ## Web Analytics
 
 The layout renders `<Analytics />` from `@vercel/analytics`. It uses no cookies, so no consent banner is
-needed, and it sends nothing in development or tests. To see data, open the project's **Analytics** tab
+needed, and it sends no data in development or tests (in development it loads a debug script that only logs
+events to the browser console). To see data, open the project's **Analytics** tab
 in Vercel and choose **Enable** (free on Hobby; only the project owner can do this). Then open a preview
 or production deployment and check that the network tab shows a request to `/_vercel/insights`.
 
