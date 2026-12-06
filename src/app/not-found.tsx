@@ -16,8 +16,8 @@ export default function NotFound() {
 
             <p className="subtitle is-5">
               I checked everywhere, even the places I&apos;m not proud of. Either the link is old,
-              or it was never there and I confidently told you it was. Either way, here&apos;s where
-              the pages that do exist live:
+              or I made it up with the same confidence as my AI inventing a library. Either way,
+              here&apos;s where the pages that do exist live:
             </p>
 
             <div className="buttons is-centered">
