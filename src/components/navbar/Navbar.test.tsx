@@ -41,7 +41,7 @@ describe("Navbar", () => {
   });
 
   describe("apps menu", () => {
-    it("opens with the button and shows the two apps", async () => {
+    it("opens with the button and shows the apps and the old portfolio", async () => {
       const user = userEvent.setup();
       render(<Navbar />);
 
@@ -59,6 +59,10 @@ describe("Navbar", () => {
       expect(screen.getByRole("link", { name: "Football With Mike ↗" })).toHaveAttribute(
         "href",
         "https://fotbal.mike-le.info/",
+      );
+      expect(screen.getByRole("link", { name: "Old portfolio (2018) ↗" })).toHaveAttribute(
+        "href",
+        "https://oldportfolio.mike-le.info/",
       );
     });
 
