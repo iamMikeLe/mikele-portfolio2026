@@ -7,8 +7,9 @@ backend.
 
 ## Work history
 
-- **Finshape, Prague** - Software Engineer, Mar 2024 to Dec 2026. Worked on two products for DBOS,
+- **Finshape, Prague** - Fullstack Developer, Apr 2024 to Nov 2026. Worked on two products for DBOS,
   Finshape's core banking platform, across the frontend and backend with a focus on the frontend.
+  A reference letter is linked on the resume.
 - **Asia&Go, OC Lužiny, Prague** - Software Engineer, Feb 2026 to present. Built a point-of-sale
   system for an Asian import grocery retailer, as an Electron desktop app with React, TypeScript and
   SQLite.
@@ -18,7 +19,7 @@ backend.
   wholesale suppliers with restaurants.
 - **Smunch, Berlin** - Medior Frontend Developer, Jan 2020 to Aug 2021. Online canteen for companies.
 - **Zolar GmbH, Berlin** - Medior Frontend Developer, Jun 2018 to Jan 2020. Solar panel company;
-  internal tools for sales and installation teams. A reference letter is linked on the resume.
+  internal tools for sales and installation teams.
 - **MBJ London, Berlin** - Junior Frontend Developer, Sep 2015 to Apr 2018. Agency building web apps
   and websites for clients across different industries.
 

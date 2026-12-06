@@ -1,7 +1,13 @@
 .section-heading {
   text-align: center;
   margin-top: 1em;
-  margin-bottom: 6em;
+  margin-bottom: 2em;
+}
+
+.cover-letter {
+  max-width: 70ch;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .tabs li.is-active a {

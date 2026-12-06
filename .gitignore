@@ -9,3 +9,5 @@ out/
 .claude/worktrees/
 .claude/settings.local.json
 next-env.d.ts
+test-results/
+playwright-report/

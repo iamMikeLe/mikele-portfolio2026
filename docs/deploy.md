@@ -8,6 +8,9 @@ every PR gets a preview deployment. The home server runs only the LLM (see `serv
 `main` is behind `develop` and still has the old monorepo setup, so a production build from it fails at
 `npm install`. Before the first production deploy, open a PR from `develop` into `main` and merge it.
 
+Each merge into `main` gets a dated tag (`vYYYY.MM.DD`, with `.2`, `.3` for further releases the same
+day) and a GitHub release with generated notes. Use them to see what went live and when.
+
 ## One-time setup
 
 1. In Vercel, choose **Add New > Project** and import the `iamMikeLe/mikele-portfolio2026` repository.
@@ -19,6 +22,14 @@ every PR gets a preview deployment. The home server runs only the LLM (see `serv
    Next 16 needs it. The default is fine.
 5. Once the first release above is merged, Vercel builds production from `main`. Open the
    `*.vercel.app` URL to check the site. Until then, `develop` changes appear only as previews.
+
+## Web Analytics
+
+The layout renders `<Analytics />` from `@vercel/analytics`. It uses no cookies, so no consent banner is
+needed, and it sends no data in development or tests (in development it loads a debug script that only logs
+events to the browser console). To see data, open the project's **Analytics** tab
+in Vercel and choose **Enable** (free on Hobby; only the project owner can do this). Then open a preview
+or production deployment and check that the network tab shows a request to `/_vercel/insights`.
 
 ## Domain
 

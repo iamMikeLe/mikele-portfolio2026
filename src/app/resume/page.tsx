@@ -3,7 +3,9 @@ import { education, skills, workHistory, type Job } from "../content/resumeConte
 import PrintButton from "./PrintButton";
 
 export const metadata: Metadata = {
-  title: "Mike Le - Resume",
+  title: "Resume",
+  description:
+    "Mike Le's resume: fullstack developer in Prague with over ten years of experience, mostly frontend.",
 };
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -11,11 +13,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 }
 
 function EntryTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="has-text-weight-medium mb-1">
-      <span className="title-highlight has-background-dark fancy-title">{children}</span>
-    </p>
-  );
+  return <p className="has-text-weight-semibold mb-1">{children}</p>;
 }
 
 function PointList({ points }: { points: string[] }) {
@@ -72,9 +70,11 @@ export default function HireMe() {
           <h2 className="title is-3 has-text-weight-normal">
             <span className="title-highlight has-background-dark fancy-title">Mike Le</span>
           </h2>
-          <p className="subtitle is-5 mb-4">Fullstack Developer</p>
+          <p className="subtitle is-5 mb-4">Fullstack Developer · Prague, Czech Republic</p>
           <p className="resume-contact">
-            iam@mike-le.info | +420 776 690 507 | mike-le.info | linkedin.com/in/iammikele
+            iam@mike-le.info | +420 776 690 507 | mike-le.info |{" "}
+            <a href="https://www.linkedin.com/in/iammikele/">linkedin.com/in/iammikele</a> |{" "}
+            <a href="https://github.com/iamMikeLe">github.com/iamMikeLe</a>
           </p>
         </header>
 

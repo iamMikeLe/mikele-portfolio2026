@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import NavLinks from "./navLinks/NavLinks";
 
@@ -6,20 +7,26 @@ export default function Navbar() {
   const [isMenuActive, setIsMenuActive] = useState(false);
   return (
     <div className="hero-head">
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main">
         <div className="container">
           <div className="navbar-brand">
-            <span
+            <Link href="/" className="navbar-item navbar-name">
+              Mike Le
+            </Link>
+            <button
+              type="button"
               className={`navbar-burger burger ${isMenuActive ? "is-active" : ""}`}
-              data-target="navbarMenu"
+              aria-label="Menu"
+              aria-expanded={isMenuActive}
+              aria-controls="navbarMenu"
               onClick={() => setIsMenuActive(!isMenuActive)}
             >
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </button>
           </div>
-          <NavLinks isMenuActive={isMenuActive} />
+          <NavLinks isMenuActive={isMenuActive} onNavigate={() => setIsMenuActive(false)} />
         </div>
       </nav>
     </div>

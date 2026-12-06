@@ -18,8 +18,9 @@ export type Job = {
 export const workHistory: Job[] = [
   {
     company: "Finshape - Prague",
-    role: "Software Engineer",
-    period: "Mar 2024 – Dec 2026",
+    referenceLetter: "/mike-le-reference-letter-finshape.pdf",
+    role: "Fullstack Developer",
+    period: "Apr 2024 – Nov 2026",
     summary:
       "Worked on two products for DBOS, Finshape's core banking platform, across the frontend and backend with a focus on the frontend.",
     points: [],
@@ -171,8 +172,6 @@ export const workHistory: Job[] = [
   },
   {
     company: "Zolar GmbH, Berlin",
-    referenceLetter:
-      "https://eatwithmikele-bucket.s3.eu-central-1.amazonaws.com/Mike+Le+Reference+Letter.pdf",
     role: "Medior Frontend Developer",
     period: "Jun 2018 – Jan 2020",
     summary:
