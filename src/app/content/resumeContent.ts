@@ -19,8 +19,8 @@ export const workHistory: Job[] = [
   {
     company: "Finshape - Prague",
     referenceLetter: "/mike-le-reference-letter-finshape.pdf",
-    role: "Software Engineer",
-    period: "Mar 2024 – Dec 2026",
+    role: "Fullstack Developer",
+    period: "Apr 2024 – Nov 2026",
     summary:
       "Worked on two products for DBOS, Finshape's core banking platform, across the frontend and backend with a focus on the frontend.",
     points: [],

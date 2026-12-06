@@ -7,7 +7,7 @@ backend.
 
 ## Work history
 
-- **Finshape, Prague** - Software Engineer, Mar 2024 to Dec 2026. Worked on two products for DBOS,
+- **Finshape, Prague** - Fullstack Developer, Apr 2024 to Nov 2026. Worked on two products for DBOS,
   Finshape's core banking platform, across the frontend and backend with a focus on the frontend.
   A reference letter is linked on the resume.
 - **Asia&Go, OC Lužiny, Prague** - Software Engineer, Feb 2026 to present. Built a point-of-sale
