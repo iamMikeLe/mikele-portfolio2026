@@ -36,7 +36,13 @@ const externalLinks = [
   },
 ];
 
-export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
+export default function NavLinks({
+  isMenuActive,
+  onNavigate,
+}: {
+  isMenuActive: boolean;
+  onNavigate: () => void;
+}) {
   const pathname = usePathname();
 
   return (
@@ -49,13 +55,20 @@ export default function NavLinks({ isMenuActive }: { isMenuActive: boolean }) {
                 key={navLink.name}
                 className={`link ${pathname === navLink.href ? "is-active" : ""}`}
               >
-                <Link href={navLink.href}>{navLink.name}</Link>
+                <Link href={navLink.href} onClick={onNavigate}>
+                  {navLink.name}
+                </Link>
               </li>
             ))}
             {externalLinks.map((externalLink) => (
               <li key={externalLink.name}>
-                <Link href={externalLink.href} target="_blank" rel="noopener noreferrer">
-                  {externalLink.name}
+                <Link
+                  href={externalLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onNavigate}
+                >
+                  {externalLink.name} ↗
                 </Link>
               </li>
             ))}

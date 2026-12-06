@@ -3,17 +3,13 @@ import Link from "next/link";
 export default function HomepageContent() {
   return (
     <div className="column is-6 is-offset-1">
-      <p className="title is-2 is-spaced has-text-weight-normal">
-        <span className="title-highlight has-background-dark fancy-title">
-          Hello There!
-        </span>
-      </p>
+      <h1 className="title is-2 is-spaced has-text-weight-normal">Hello There!</h1>
 
       <p className="subtitle is-5">
         You&apos;ve likely found your way here via my resume or LinkedIn profile. If
         so, welcome to my little corner of the internet! And good timing,
         because{" "}
-        <span className="title-highlight has-background-dark">
+        <span className="title-highlight has-background-dark fancy-title">
           I&apos;m looking for a new job!
         </span>
       </p>
@@ -29,23 +25,26 @@ export default function HomepageContent() {
       </p>
 
       <p className="subtitle is-5">
-        If you still need a human in the loop, my{" "}
-        <Link href="/resume">
-          <span className="title-highlight has-background-dark">resume</span>
-        </Link>{" "}
-        is right here and I&apos;d love to hear from you. You can reach me at{" "}
-        <a href="mailto:iam@mike-le.info">
-          <span className="title-highlight has-background-dark fancy-title">
-            iam@mike-le.info
-          </span>
-        </a>{" "}
-        or{" "}
-        <a href="tel:+420776690507">
-          <span className="title-highlight has-background-dark fancy-title">
-            +420 776 690 507
-          </span>
-        </a>
+        If you still need a human in the loop, I&apos;d love to hear from you. You can
+        also reach me on <a className="text-link" href="tel:+420776690507">+420 776 690 507</a>.
       </p>
+
+      <div className="buttons">
+        <Link href="/resume" className="button is-dark">
+          Resume
+        </Link>
+        <a href="mailto:iam@mike-le.info" className="button is-dark is-outlined">
+          Email me
+        </a>
+        <a
+          href="https://www.linkedin.com/in/iammikele/"
+          className="button is-dark is-outlined"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+      </div>
     </div>
   );
 }
