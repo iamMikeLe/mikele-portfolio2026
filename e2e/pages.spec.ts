@@ -17,8 +17,10 @@ for (const { path, heading } of pages) {
 test("an unknown URL shows the 404 page", async ({ page }) => {
   const response = await page.goto("/no-such-page");
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Home", exact: true }).first()).toBeVisible();
+  const heading = page.getByRole("heading", { name: "This page doesn't exist" });
+  await expect(heading).toBeVisible();
+  const notFoundContent = page.locator("section.section", { has: heading });
+  await expect(notFoundContent.getByRole("link", { name: "Home", exact: true })).toBeVisible();
 });
 
 test("/resume print media hides the navbar and shows the contact line", async ({ page }) => {
