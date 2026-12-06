@@ -34,12 +34,15 @@ or production deployment and check that the network tab shows a request to `/_ve
 
 ## Domain
 
-1. In **Settings > Domains**, add `mike-le.info` and `www.mike-le.info`, with `www` redirecting to the apex.
-2. Keep the current DNS provider and add only the apex `A` record and the `www` `CNAME` that Vercel
-   shows. Don't move the nameservers to Vercel, and don't touch the existing `eatwith.` and `fotbal.`
-   records. Use the exact values from the Domains page, as they can change.
-3. Wait until the Domains page shows the domain as valid. Vercel issues the HTTPS certificate on its own.
-4. Open `https://mike-le.info` and check that the padlock shows and `http://` redirects to `https://`.
+`mike-le.info` and `www.mike-le.info` (308 redirect to the apex) are attached to this project under
+**Settings > Domains**. DNS stays with the current third-party provider, where the apex `A` record and the
+`www` `CNAME` already point at Vercel, so no record needs changing. Don't move the nameservers to Vercel,
+and don't touch the `eatwith.` and `fotbal.` records or the MX records. Vercel renews the HTTPS
+certificate on its own.
+
+The domain moved here from the old `mikele-mono-portfolio2024` project with **Move** on that project's
+Domains page (or `POST /v1/projects/{project}/domains/{domain}/move`). Moving it back the same way
+undoes it.
 
 ## Environment variables
 
