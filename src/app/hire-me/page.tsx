@@ -48,6 +48,20 @@ export default function MyJourney() {
             </p>
 
             <p className="subtitle is-5 mt-4">
+              And since everyone says they &quot;use AI&quot; now: if you&apos;d like to see how I
+              actually work with AI agents, my{" "}
+              <a
+                className="text-link"
+                href="https://github.com/iamMikeLe"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>{" "}
+              has a few projects built that way.
+            </p>
+
+            <p className="subtitle is-5 mt-4">
               If you made it this far, we&apos;ll probably get along. You can reach me at{" "}
               <a className="text-link" href="mailto:iam@mike-le.info">
                 iam@mike-le.info
