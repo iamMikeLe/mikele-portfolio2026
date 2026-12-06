@@ -179,3 +179,9 @@ button:focus-visible {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
+
+a.text-link {
+  text-decoration: underline;
+  text-decoration-color: #ec7500;
+  text-underline-offset: 3px;
+}
