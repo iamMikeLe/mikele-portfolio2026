@@ -2,7 +2,8 @@
 
 Mike Le's personal portfolio site (home, resume, hire-me) for recruiters and clients, built with
 Next.js 16 (App Router), React 19, TypeScript and Bulma, with Merriweather loaded through `next/font`.
-Planned: an "Ask about Mike" AI chat backed by a self-hosted LLM and a RAG index (see the task list in `README.md`).
+Planned: an "Ask about Mike" AI chat backed by a self-hosted LLM and a RAG index
+(see the task list in `README.md`).
 
 ## Commands
 
@@ -29,7 +30,7 @@ content/knowledge/    public corpus for the planned RAG index
 server/               LLM server setup (compose, Caddyfile, smoke and benchmark scripts)
 docs/                 deployment notes (deploy.md)
 .github/workflows/    CI: check.yml (`npm run check`), release.yml
-vitest.config.ts, vitest.setup.ts   test setup (jsdom, Testing Library matchers, MSW server)
+vitest.config.*, vitest.setup.ts   test setup (jsdom, Testing Library matchers, MSW server)
 ```
 Planned by the task list: `src/app/api/` (chat route) and the ingestion scripts under `server/`.
 
@@ -96,7 +97,7 @@ Planned by the task list: `src/app/api/` (chat route) and the ingestion scripts 
   - server: route handlers tested in-process with the LLM server and vector store mocked, never
     against the real server;
   - end-to-end: a small smoke suite against the real app, added as its own task, not in every PR.
-- Tooling: Vitest with jsdom, Testing Library and MSW, set up in `vitest.config.ts` and
+- Tooling: Vitest with jsdom, Testing Library and MSW, set up in the Vitest config and
   `vitest.setup.ts`. Test files match `src/**/*.test.{ts,tsx}` and `server/**/*.test.{ts,tsx}`. The
   shared MSW server fails any request without a handler.
 - Components, hooks and pages are tested with Testing Library through roles, labels and text, against
