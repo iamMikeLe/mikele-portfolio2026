@@ -1,7 +1,7 @@
 # mikele-portfolio2026
 
 My portfolio site for recruiters and clients: a home page, a resume that prints cleanly to PDF, and a
-cover letter. Live at https://mikele-portfolio2026.vercel.app.
+cover letter. Live at https://mike-le.info.
 
 This repository is also meant to show how I work: every change starts as a GitHub issue with
 acceptance criteria and ends as a reviewed, tested pull request, with AI coding agents doing much of
@@ -36,7 +36,7 @@ The agents, commands, hooks and review rules are in [`.claude/`](.claude/), and 
 
 ## Development
 
-Node 22.22.2 or later (`.nvmrc` pins 24).
+Node 22.22.2 up to 24.x (`.nvmrc` pins 24, as do CI and Vercel).
 
 ```bash
 npm install
