@@ -27,6 +27,10 @@ const apps = [
     name: "Football With Mike",
     href: "https://fotbal.mike-le.info/",
   },
+  {
+    name: "Old portfolio (2024)",
+    href: "https://oldportfolio.mike-le.info/",
+  },
 ];
 
 const socialLinks = [

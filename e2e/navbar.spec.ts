@@ -13,7 +13,7 @@ async function expectReallyVisible(locator: Locator) {
   expect(isTopmost, "element is covered or clipped").toBe(true);
 }
 
-const appNames = ["Eat With Mike", "Football With Mike"];
+const appNames = ["Eat With Mike", "Football With Mike", "Old portfolio (2024)"];
 
 test.describe("desktop", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
@@ -27,7 +27,7 @@ test.describe("desktop", () => {
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
     for (const name of appNames) {
-      await expectReallyVisible(page.getByRole("link", { name: new RegExp(name) }));
+      await expectReallyVisible(page.getByRole("link", { name }));
     }
 
     await page.keyboard.press("Escape");
@@ -49,7 +49,7 @@ test.describe("phone", () => {
     await burger.click();
     await expect(burger).toHaveAttribute("aria-expanded", "true");
     for (const name of appNames) {
-      await expectReallyVisible(navigation.getByRole("link", { name: new RegExp(name) }));
+      await expectReallyVisible(navigation.getByRole("link", { name }));
     }
     await expectReallyVisible(navigation.getByRole("link", { name: "LinkedIn" }));
     await expectReallyVisible(navigation.getByRole("link", { name: "GitHub" }));
