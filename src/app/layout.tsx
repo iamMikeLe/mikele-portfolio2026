@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/navbar/Navbar";
 import "bulma/css/bulma.min.css";
 import type { Metadata } from "next";
@@ -33,6 +34,7 @@ export default function RootLayout({
           <Navbar />
           {children}
         </section>
+        <Analytics />
       </body>
     </html>
   );
