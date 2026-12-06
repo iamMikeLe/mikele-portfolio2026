@@ -1,50 +1,59 @@
 # mikele-portfolio2026
 
-My personal portfolio: home, resume and hire-me pages, built with Next.js, React and Bulma.
-It is moving out of the `mikele-mono` monorepo (git history kept). Next it gets an AI chat that answers
-visitors' questions about me, using a small LLM and a RAG index running on my own server.
+My portfolio site for recruiters and clients: a home page, a resume that prints cleanly to PDF, and a
+cover letter. Live at https://mikele-portfolio2026.vercel.app.
 
-## Tasks
+This repository is also meant to show how I work: every change starts as a GitHub issue with
+acceptance criteria and ends as a reviewed, tested pull request, with AI coding agents doing much of
+the implementation and review under my direction.
 
-### Phase 1: Standalone and up to date
+## Stack
 
-- **T1: Run outside the monorepo.** Inline the TypeScript config (strict, `noUncheckedIndexedAccess`)
-  and the ESLint config, remove the `@mikele/*` dev dependencies, and add an npm
-  lockfile. `npm install`, `npm run dev` and `npm run build` work from a fresh clone.
-- **T2: Upgrade the framework.** Move to the current Next.js and React versions and fix any breaking
-  changes. Replace `images.domains` with `images.remotePatterns`, and remove remote hosts the app
-  doesn't use.
-- **T3: Quality gate.** Add `typecheck`, `lint`, `format:check` and a `check` script that runs them in
-  order. Add Prettier.
-- **T4: Remove the blog page.** The unused `/blog` page and its commented-out navigation entry are removed.
-- **T5: Deploy.** The site deploys to Vercel: `main` goes to production, PRs get previews, and the
-  steps (domain, env vars, rollback) are in `docs/deploy.md`.
+- Next.js 16 (App Router), React 19, TypeScript (strict), Bulma
+- Vitest, Testing Library and MSW for unit and integration tests; Playwright for browser smoke tests
+- GitHub Actions for CI, Vercel for hosting and PR previews, Vercel Web Analytics
 
-### Phase 2: AI chat ("Ask about Mike")
+## How it's built
 
-- **T6: Public knowledge corpus.** Markdown files in `content/knowledge/` describing my experience,
-  projects, skills and how to contact me. Only content I'm happy to make public: no employer code,
-  client details or private repositories.
-- **T7: Chat UI.** A chat panel on the site that streams replies, shows a loading state, and has a
-  clear offline message pointing to the resume when the backend isn't available. Built against a mock
-  endpoint first.
-- **T8: Chat API route.** `/api/chat` validates the input (length, message count), applies a rate
-  limit per IP, and forwards requests to the LLM server using a shared secret kept in an env var. The
-  LLM server is never called directly from the browser.
-- **T9: LLM server setup.** Document and script the server side in `server/`: LLM runtime (e.g.
-  Ollama or llama.cpp) with a small quantized model, an embedding model, and a vector store (e.g.
-  pgvector or Qdrant), behind HTTPS and the shared secret.
-- **T10: Ingestion.** A script that chunks the corpus from T6, embeds it, and loads it into the vector
-  store. Re-running it replaces the old index.
-- **T11: Retrieval-augmented answers.** The chat retrieves the most relevant chunks for each question,
-  answers only from them, and links to the page or source a fact came from.
-- **T12: Guardrails and evaluation.** A system prompt that keeps the assistant on topic and refuses
-  off-topic or prompt-injection requests politely, plus a small set of test questions with expected
-  answers to check quality after changes.
+I use [Claude Code](https://claude.com/claude-code) with a workflow defined in this repository:
+
+- **Rules:** [`CLAUDE.md`](CLAUDE.md) holds the project's conventions: naming, strict typing, test
+  layers, a 300-line file limit, and that merging is always mine.
+- **Planning:** `/backlog` turns a task list into issues with acceptance criteria, tests and an
+  estimate. `/plan-waves` groups them into waves that can run in parallel without touching the same
+  files; the plan is pinned as issue #21.
+- **Delivery:** `/deliver` starts one implementer agent per issue, each in its own git worktree. It
+  writes the tests first, makes the smallest change and opens a draft PR. A separate reviewer agent
+  checks every acceptance criterion and the [review rules](.claude/skills/review-rules/SKILL.md),
+  running the app where reading the code isn't enough, for at most two rounds.
+- **Gates:** CI runs typecheck, lint, format, tests and the build, then the Playwright suite; Vercel
+  builds a preview of every PR. I review, test the preview and merge.
+- **Smaller work:** `/quick-fix` for 1-3 file changes and `/work-on` for single features, each with a
+  checkpoint before anything is committed.
+
+The agents, commands, hooks and review rules are in [`.claude/`](.claude/), and each wave's notes
+(what the reviews caught, what an agent got wrong, time against estimate) are comments on issue #21.
 
 ## Development
 
+Node 22.22.2 or later (`.nvmrc` pins 24).
+
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run check      # typecheck, lint, format:check, test, build
+npm run test:e2e   # Playwright smoke tests; run `npx playwright install chromium` once
 ```
+
+Deployment and rollback are described in [`docs/deploy.md`](docs/deploy.md).
+
+## Next
+
+An optional "Ask about Mike" chat that answers visitors' questions from the public notes in
+`content/knowledge/`. The server side is in `server/`; the chat is paused while I choose between a
+self-hosted model and a hosted API (issues #7, #8, #10, #11, #12).
+
+## License
+
+The code is MIT licensed. The site's content (copy, resume, photos, reference letter and
+`content/knowledge/`) is not; see [`LICENSE`](LICENSE).
