@@ -18,8 +18,9 @@ day) and a GitHub release with generated notes. Use them to see what went live a
    `npm run build`, no output directory override.
 3. Under **Settings > Git**, set the production branch to `main`. Pull requests (against `develop` or
    any other branch) then get preview deployments, and Vercel comments the preview URL on the PR.
-4. Make sure the project's Node.js version (**Settings > Build and Deployment**) is 20.9 or later, as
-   Next 16 needs it. The default is fine.
+4. Set the project's Node.js version (**Settings > Build and Deployment**) to 24.x, to match CI and
+   `.nvmrc`. `engines.node` in `package.json` (`>=22.22.2 <25`) overrides this setting, and Vercel
+   builds with the newest major it allows, so raise both together.
 5. Once the first release above is merged, Vercel builds production from `main`. Open the
    `*.vercel.app` URL to check the site. Until then, `develop` changes appear only as previews.
 

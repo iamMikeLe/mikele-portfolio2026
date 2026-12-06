@@ -7,7 +7,7 @@ Planned: an "Ask about Mike" AI chat backed by a self-hosted LLM and a RAG index
 
 ## Commands
 
-- Node 22.22.2 or later (CI runs on 24)
+- Node 22.22.2 up to 24.x (CI and Vercel run on 24)
 - `npm install` - install dependencies
 - `npm run dev` - run the app locally on http://localhost:3000
 - `npm run build` - production build
