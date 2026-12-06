@@ -13,6 +13,7 @@ Planned: an "Ask about Mike" AI chat backed by a self-hosted LLM and a RAG index
 - `npm run build` - production build
 - `npm test` - run the Vitest suite once
 - `npm run typecheck`, `npm run lint`, `npm run format:check` - the individual checks
+- `npm run test:e2e` - Playwright smoke suite (Chromium) against a production build; run `npx playwright install chromium` once. Not part of `check`; CI runs it in its own job after `check`
 - `npm run check` - typecheck, lint, format:check, test and build, in that order; must pass before a PR
   (the `/check` command runs it)
 
@@ -96,7 +97,8 @@ Planned by the task list: `src/app/api/` (chat route) and the ingestion scripts 
     (network, queues, third-party APIs) mocked at the boundary;
   - server: route handlers tested in-process with the LLM server and vector store mocked, never
     against the real server;
-  - end-to-end: a small smoke suite against the real app, added as its own task, not in every PR.
+  - end-to-end: a small smoke suite against the real app (`e2e/*.spec.ts`, `npm run test:e2e`); extend
+    it only for what jsdom can't see (layout, clipping, print), not in every PR.
 - Tooling: Vitest with jsdom, Testing Library and MSW, set up in the Vitest config and
   `vitest.setup.ts`. Test files match `src/**/*.test.{ts,tsx}` and `server/**/*.test.{ts,tsx}`. The
   shared MSW server fails any request without a handler.
