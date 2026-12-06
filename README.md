@@ -36,7 +36,7 @@ The agents, commands, hooks and review rules are in [`.claude/`](.claude/), and 
 
 ## Development
 
-Node 22.22.2 or later (`.nvmrc` pins 24).
+Node 22.22.2 up to 24.x (`.nvmrc` pins 24, as do CI and Vercel).
 
 ```bash
 npm install
