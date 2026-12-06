@@ -1,30 +1,38 @@
 # mikele-portfolio2026
 
-Mike Le's personal portfolio site (home, resume, hire-me, blog) for recruiters and clients, built with
-Next.js 14 (App Router), React 18, TypeScript and Bulma. Planned: an "Ask about Mike" AI chat backed by a
-self-hosted LLM and a RAG index (see the task list in `README.md`).
+Mike Le's personal portfolio site (home, resume, hire-me) for recruiters and clients, built with
+Next.js 16 (App Router), React 19, TypeScript and Bulma, with Merriweather loaded through `next/font`.
+Planned: an "Ask about Mike" AI chat backed by a self-hosted LLM and a RAG index
+(see the task list in `README.md`).
 
 ## Commands
 
-- `npm install` - install dependencies (fails until T1: `package.json` still lists the monorepo's
-  `@mikele/eslint-config` and `@mikele/typescript-config`, which aren't published)
+- Node 22.22.2 or later (CI runs on 24)
+- `npm install` - install dependencies
 - `npm run dev` - run the app locally on http://localhost:3000
 - `npm run build` - production build
-- `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test` - the individual checks
-  (added by T3 and the test tooling task; until then use `npx tsc --noEmit` and `npm run build`)
-- `npm run check` - all of the above in order; must pass before a PR (the `/check` command runs it)
+- `npm test` - run the Vitest suite once
+- `npm run typecheck`, `npm run lint`, `npm run format:check` - the individual checks
+- `npm run check` - typecheck, lint, format:check, test and build, in that order; must pass before a PR
+  (the `/check` command runs it)
 
 ## Structure
 
 ```text
-src/app/              App Router routes: page.tsx per route (home, resume, hire-me, blog), layout.tsx
+src/app/              App Router routes: page.tsx per route (home, resume, hire-me), layout.tsx,
+                      opengraph-image.tsx (share image)
 src/app/content/      page copy and resume data (resumeContent.ts, HomepageContent.tsx)
-src/app/styles/     site-wide styles on top of Bulma, split by area (base, sections, resume, print)
+src/app/styles/       site-wide styles on top of Bulma, split by area (base, sections, resume, print)
 src/components/       shared components (navbar)
 src/assets/images/    images imported by pages
+public/               static files served as they are
+content/knowledge/    public corpus for the planned RAG index
+server/               LLM server setup (compose, Caddyfile, smoke and benchmark scripts)
+docs/                 deployment notes (deploy.md)
+.github/workflows/    CI: check.yml (`npm run check`), release.yml
+vitest.config.*, vitest.setup.ts   test setup (jsdom, Testing Library matchers, MSW server)
 ```
-Planned by the task list: `src/app/api/` (chat route), `content/knowledge/` (public RAG corpus),
-`server/` (LLM server setup and ingestion), `docs/`.
+Planned by the task list: `src/app/api/` (chat route) and the ingestion scripts under `server/`.
 
 ## Conventions
 
@@ -89,9 +97,9 @@ Planned by the task list: `src/app/api/` (chat route), `content/knowledge/` (pub
   - server: route handlers tested in-process with the LLM server and vector store mocked, never
     against the real server;
   - end-to-end: a small smoke suite against the real app, added as its own task, not in every PR.
-- There is no test tooling yet; it comes with its own task (Vitest, Testing Library, MSW). Until then,
-  new logic still gets its tests in that task's tooling, and UI-only changes are checked by running the
-  app.
+- Tooling: Vitest with jsdom, Testing Library and MSW, set up in the Vitest config and
+  `vitest.setup.ts`. Test files match `src/**/*.test.{ts,tsx}` and `server/**/*.test.{ts,tsx}`. The
+  shared MSW server fails any request without a handler.
 - Components, hooks and pages are tested with Testing Library through roles, labels and text, against
   MSW for network calls.
 - jsdom doesn't apply CSS, so purely visual states (hover, responsive layout, print styles) are
