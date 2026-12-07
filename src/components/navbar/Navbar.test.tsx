@@ -36,7 +36,7 @@ describe("Navbar", () => {
   it("shows the name on the left and marks external links", () => {
     render(<Navbar />);
 
-    expect(screen.getByRole("link", { name: "Mike Le" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Mike Le - Praha" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Resume" })).not.toHaveAttribute("target");
   });
 
