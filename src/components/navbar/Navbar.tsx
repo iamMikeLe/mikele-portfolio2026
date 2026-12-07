@@ -11,7 +11,7 @@ export default function Navbar() {
         <div className="container">
           <div className="navbar-brand">
             <Link href="/" className="navbar-item navbar-name">
-              Mike Le
+              Mike Le - Praha
             </Link>
             <button
               type="button"
